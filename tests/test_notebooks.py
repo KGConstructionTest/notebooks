@@ -1,38 +1,17 @@
-"""Regression tests for the self-contained RDF generation notebook."""
-
-
+"""Exercise the self-contained notebooks with temporary data and mocked HTTP."""
 import ast
-
-
+from collections import Counter
 import contextlib
-
-
 import csv
-
-
 import io
-
-
 import json
-
-
 import os
-
-
 from pathlib import Path
-
-
 import tempfile
-
-
 import unittest
-
-
 from unittest.mock import patch
 
-
 import nbformat
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,6 +36,12 @@ def definitions(name):
                 selected.append(node)
         exec(compile(ast.Module(body=selected, type_ignores=[]), f"{name}:cell{index}", "exec"), namespace)
     return namespace
+
+
+def evaluation_namespace():
+    import matplotlib
+    matplotlib.use("Agg")
+    return definitions("task_evaluate.ipynb")
 
 
 def check_layout(case, name):
@@ -203,6 +188,140 @@ class GenerationTests(unittest.TestCase):
             self.assertEqual(http.call_count, 2)
             self.assertEqual([r["identifier"] for r in csv_rows(services["kg_a"]["output"])], ["First"])
             self.assertFalse(services["kg_b"]["output"].exists())
+
+
+class EvaluationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ns = evaluation_namespace()
+
+    def test_layout_six_separate_paths_and_overwrite_guards(self):
+        check_layout(self, "task_evaluate.ipynb")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.ns["ANALYZE_DIR"] = root
+            env = {"KG_A_RDF_CSV": str(root / "ignored.csv"), "QWEN_KG_B_QUERY_CSV": str(root / "custom.csv")}
+            with patch.dict(os.environ, env, clear=True):
+                inputs = {f"{f}/{p}": self.ns["evaluation_csv"](f, p, "RDF") for f in self.ns["MODEL_FAMILIES"] for p in self.ns["PIPELINES"]}
+                queries = {f"{f}/{p}": self.ns["evaluation_csv"](f, p, "QUERY") for f in self.ns["MODEL_FAMILIES"] for p in self.ns["PIPELINES"]}
+                outputs = {key: path.with_name("metrics.csv") for key, path in inputs.items()}
+            self.assertEqual(len(inputs), 6)
+            self.assertEqual(inputs["llama/kg_a"], root / "llama/kg_a_rdf.csv")
+            self.assertEqual(queries["qwen/kg_b"], root / "custom.csv")
+            outputs = {key: path.with_name(path.stem.replace("rdf", "evaluate") + ".csv") for key, path in inputs.items()}
+            self.ns["validate_evaluation_paths"](root / "gold.csv", inputs, queries, outputs)
+            outputs["qwen/kg_c"] = inputs["llama/kg_a"]
+            with self.assertRaisesRegex(ValueError, "distinct|overwrite"):
+                self.ns["validate_evaluation_paths"](root / "gold.csv", inputs, queries, outputs)
+
+    def test_exact_terms_and_identifier_presence_use_the_full_graph(self):
+        metrics = self.ns["answer_metrics"]
+        self.assertAlmostEqual(metrics(["a", "b"], ["b", "c", "d"])["answer_f1"], .4)
+        self.assertEqual(metrics(["a", "a"], ["a"])["answer_f1"], 1.)
+        for left, right in [('"house"@en', '"house"@pt'), ('"House"@en', '"house"@en'), ("<urn:hasPart>", "<urn:has_part>")]:
+            self.assertEqual(metrics([left], [right])["matched_answer_count"], 0)
+        question = self.ns["question_from_row"](synthetic_gold()[2], "synthetic")
+        iri = json.loads(synthetic_gold()[2]["result"])[0]
+        cases = [(f'{iri} <urn:description> "Only a literal property" .', True),
+                 (f'<urn:x> a {iri} .', True), ('<urn:x> <urn:id> "Q2" .', False)]
+        for turtle, present in cases:
+            graph = self.ns["Graph"]().parse(data=turtle, format="turtle")
+            result = self.ns["execute_query"](graph, question)
+            self.assertEqual(json.loads(result["actual_answer"]), [iri] if present else [])
+            self.assertEqual(result["error"], "")
+
+    def test_six_jobs_preserve_gold_missing_denominators_and_five_dimensions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            golden = synthetic_gold()
+            gold = root / "gold.csv"
+            write_csv(gold, golden)
+            protected = {gold: gold.read_bytes()}
+            questions = self.ns["load_reference_questions"](gold, "synthetic")
+            graphs = {r["identifier"].rsplit("_", 2)[0]: r["rdf"] for r in golden}
+            dimensions = self.ns["HEARTBEAT_DIMENSIONS"]
+            self.assertEqual(set(dimensions), {"accuracy", "consistency", "conciseness", "understandability", "interpretability"})
+            outcomes, inputs, details, metrics = {}, {}, {}, {}
+            for family in self.ns["MODEL_FAMILIES"]:
+                for pipeline in self.ns["PIPELINES"]:
+                    key, rows = f"{family}/{pipeline}", []
+                    for number, (identifier, rdf) in enumerate(graphs.items()):
+                        if key == "qwen/kg_a" and number == 1:
+                            continue
+                        if key == "qwen/kg_b":
+                            rdf = rdf.replace(f'"Source {number + 1}"@en', '"Different source"@en').replace(f'"Target {number + 1}"@en', '"Different target"@en')
+                        rdf += f'\n<urn:job> <urn:name> "{key}" .'
+                        if key == "llama/kg_b" and number == 1:
+                            rdf = "Invalid Turtle"
+                        rows.append({"identifier": identifier, "rdf": rdf, "creation_duration_seconds": "3"})
+                        if rdf != "Invalid Turtle":
+                            outcomes[rdf] = None if key == "qwen/kg_c" else ((.2, .8)[number] if family == "llama" else .6)
+                    path = root / family / f"{pipeline}_rdf.csv"
+                    write_csv(path, rows)
+                    protected[path] = path.read_bytes()
+                    inputs[key] = path
+            calls = []
+
+            def heartbeat(url, **kwargs):
+                self.assertTrue(url.endswith("/knowledge_graph/evaluate-turtle"))
+                rdf = kwargs["data"].decode("utf8")
+                self.assertIn(rdf, outcomes)
+                calls.append(rdf)
+                score = outcomes[rdf]
+                if score is None:
+                    raise RuntimeError("Synthetic intrinsic failure")
+                return Response({"score": score * 100, "normalized_score": score,
+                                 "dimension_scores": {field: .3 for field in dimensions}})
+
+            with patch("requests.post", side_effect=heartbeat):
+                for key, path in inputs.items():
+                    output = path.with_name(path.stem.replace("rdf", "evaluate") + ".csv")
+                    query = path.with_name(path.stem.replace("rdf", "query") + ".csv")
+                    _, details[key] = self.ns["evaluate_pipeline"](key, path, output, questions, "http://heartbeat.invalid", 30, query_output_path=query)
+                    metrics[key] = csv_rows(output)[0]
+                    exported = csv_rows(query)
+                    self.assertEqual([r["query"] for r in exported], [r["sparql"] for r in golden])
+                    self.assertEqual([json.loads(r["expected_result"]) for r in exported], [json.loads(r["result"]) for r in golden])
+            self.assertEqual(Counter(calls), Counter({rdf: 1 for rdf in outcomes}))
+            for path, before in protected.items():
+                self.assertEqual(path.read_bytes(), before)
+            for row in metrics.values():
+                self.assertEqual(int(row["planned_queries"]), 12)
+                self.assertEqual({key for key in row if key.startswith("kgheartbeat_dimension_")}, {"kgheartbeat_dimension_" + d for d in dimensions})
+                self.assertNotIn("interlinking", json.dumps(row))
+                self.assertNotIn("licensing", json.dumps(row))
+            for key in ("qwen/kg_a", "llama/kg_b"):
+                self.assertEqual(float(metrics[key]["coverage"]), .5)
+                self.assertEqual(float(metrics[key]["macro_f1"]), .5)
+                self.assertEqual(int(metrics[key]["id_evaluated_queries"]), 2)
+            self.assertAlmostEqual(float(metrics["qwen/kg_b"]["macro_f1"]), 2 / 3)
+            self.assertEqual(int(metrics["llama/kg_b"]["query_error_count"]), 6)
+            self.assertEqual(float(metrics["llama/kg_a"]["kgheartbeat_normalized_score"]), .5)
+            self.assertEqual(metrics["qwen/kg_c"]["kgheartbeat_normalized_score"], "")
+            analysis = self.ns["prepare_results_analysis"](details, metrics, questions)
+            intrinsic = {r["kg"]: r for r in analysis["intrinsic"]}
+            self.assertEqual(intrinsic["qwen/kg_a"]["scored"], 1)
+            self.assertIsNone(intrinsic["qwen/kg_c"]["kgheartbeat_normalized_score"])
+            self.assertEqual(intrinsic["qwen/kg_c"]["kgheartbeat_dimension_accuracy_count"], 0)
+
+    def test_macro_f1_weights_planned_queries_not_query_types(self):
+        questions = [{"identifier": f"q{i}", "query_type": "entity" if i == 0 else "predicate", "graph_identifier": "g", "expected": ["x"]} for i in range(4)]
+        row = {**questions[0], "expected_answer": '["x"]', **self.ns["query_result"](["x"], questions[0], .1)}
+        complete = self.ns["complete_analysis_rows"]([row], questions)
+        scores = self.ns["answer_summary"](complete)
+        self.assertEqual(scores["macro_f1"], .25)
+        self.assertEqual(scores["false_negatives"], 3)
+
+    def test_model_comparison_keeps_pipeline_counts_nulls_and_units(self):
+        rows = [{"kg": f"{family}/{pipeline}", "value": 0. if family == "llama" else (.4 if pipeline != "kg_c" else None), "count": 2 if family == "llama" else (1 if pipeline != "kg_c" else 0)}
+                for family in self.ns["MODEL_FAMILIES"] for pipeline in self.ns["PIPELINES"]]
+        compared = self.ns["compare_model_metric"](rows, "value", "Metric", "intrinsic", "count")
+        self.assertEqual([r["pipeline"] for r in compared], list(self.ns["PIPELINES"]))
+        self.assertEqual((compared[0]["difference"], compared[0]["llama_count"], compared[0]["qwen_count"]), (.4, 2, 1))
+        self.assertIsNone(compared[2]["difference"])
+        seconds = self.ns["compare_model_metric"](rows, "value", "Time", "runtime", "count", "seconds")
+        self.assertEqual(seconds[0]["unit"], "seconds")
+        self.assertEqual(seconds[0]["difference"], .4)
 
 
 if __name__ == "__main__":
