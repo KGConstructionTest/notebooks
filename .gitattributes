@@ -1,0 +1,6 @@
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+requirements.txt text eol=lf
+# Preserve source datasets and their embedded RDF whitespace.
+data/** -text -whitespace

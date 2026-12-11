@@ -1,0 +1,3433 @@
+identifier,text,rdf,question,sparql,sparql_type,result
+Amazon_01_01,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q161726 rdfs:label ""multinational corporation""@en .
+
+wd:Q16865769 rdfs:label ""Corner""@en .
+
+wd:Q3884 rdfs:label ""Amazon""@en ;
+    kg:be wd:Q6881511 ;
+    kg:engage wd:Q11660,
+        wd:Q173799,
+        wd:Q220499,
+        wd:Q483639,
+        wd:Q624902 ;
+    kg:engage_in wd:Q484847 .
+
+wd:Q40040 rdfs:label ""Amazonas""@en ;
+    kg:be_of wd:Q155 ;
+    kg:have 1570745.7 .
+
+wd:Q478465 rdfs:label ""North Region""@en .
+
+wd:Q11660 rdfs:label ""artificial intelligence""@en .
+
+wd:Q155 rdfs:label ""Brazil""@en .
+
+wd:Q173799 rdfs:label ""entertainment""@en .
+
+wd:Q220499 rdfs:label ""streaming media""@en .
+
+wd:Q483639 rdfs:label ""cloud computing""@en .
+
+wd:Q484847 rdfs:label ""e-commerce""@en .
+
+wd:Q624902 rdfs:label ""online advertising""@en .
+
+wd:Q6881511 rdfs:label ""enterprise""@en .
+
+",Which entities are directly linked to Amazon?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q3884> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Amazon""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""artificial intelligence\""@en"", ""\""cloud computing\""@en"", ""\""e-commerce\""@en"", ""\""enterprise\""@en"", ""\""entertainment\""@en"", ""\""online advertising\""@en"", ""\""streaming media\""@en""]"
+Amazon_01_02,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q161726 rdfs:label ""multinational corporation""@en .
+
+wd:Q16865769 rdfs:label ""Corner""@en .
+
+wd:Q3884 rdfs:label ""Amazon""@en ;
+    kg:be wd:Q6881511 ;
+    kg:engage wd:Q11660,
+        wd:Q173799,
+        wd:Q220499,
+        wd:Q483639,
+        wd:Q624902 ;
+    kg:engage_in wd:Q484847 .
+
+wd:Q40040 rdfs:label ""Amazonas""@en ;
+    kg:be_of wd:Q155 ;
+    kg:have 1570745.7 .
+
+wd:Q478465 rdfs:label ""North Region""@en .
+
+wd:Q11660 rdfs:label ""artificial intelligence""@en .
+
+wd:Q155 rdfs:label ""Brazil""@en .
+
+wd:Q173799 rdfs:label ""entertainment""@en .
+
+wd:Q220499 rdfs:label ""streaming media""@en .
+
+wd:Q483639 rdfs:label ""cloud computing""@en .
+
+wd:Q484847 rdfs:label ""e-commerce""@en .
+
+wd:Q624902 rdfs:label ""online advertising""@en .
+
+wd:Q6881511 rdfs:label ""enterprise""@en .
+
+",Which predicates occur in direct relations involving Amazon?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q3884> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Amazon""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""engage\"""", ""\""engage_in\"""", ""\""label\""""]"
+Amazon_01_03,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q161726 rdfs:label ""multinational corporation""@en .
+
+wd:Q16865769 rdfs:label ""Corner""@en .
+
+wd:Q3884 rdfs:label ""Amazon""@en ;
+    kg:be wd:Q6881511 ;
+    kg:engage wd:Q11660,
+        wd:Q173799,
+        wd:Q220499,
+        wd:Q483639,
+        wd:Q624902 ;
+    kg:engage_in wd:Q484847 .
+
+wd:Q40040 rdfs:label ""Amazonas""@en ;
+    kg:be_of wd:Q155 ;
+    kg:have 1570745.7 .
+
+wd:Q478465 rdfs:label ""North Region""@en .
+
+wd:Q11660 rdfs:label ""artificial intelligence""@en .
+
+wd:Q155 rdfs:label ""Brazil""@en .
+
+wd:Q173799 rdfs:label ""entertainment""@en .
+
+wd:Q220499 rdfs:label ""streaming media""@en .
+
+wd:Q483639 rdfs:label ""cloud computing""@en .
+
+wd:Q484847 rdfs:label ""e-commerce""@en .
+
+wd:Q624902 rdfs:label ""online advertising""@en .
+
+wd:Q6881511 rdfs:label ""enterprise""@en .
+
+",Is the Wikidata identifier Q3884 of Amazon present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q3884> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q3884>""]"
+Amazon_02_01,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q161726 rdfs:label ""multinational corporation""@en .
+
+wd:Q16865769 rdfs:label ""Corner""@en .
+
+wd:Q3884 rdfs:label ""Amazon""@en ;
+    kg:be wd:Q6881511 ;
+    kg:engage wd:Q11660,
+        wd:Q173799,
+        wd:Q220499,
+        wd:Q483639,
+        wd:Q624902 ;
+    kg:engage_in wd:Q484847 .
+
+wd:Q40040 rdfs:label ""Amazonas""@en ;
+    kg:be_of wd:Q155 ;
+    kg:have 1570745.7 .
+
+wd:Q478465 rdfs:label ""North Region""@en .
+
+wd:Q11660 rdfs:label ""artificial intelligence""@en .
+
+wd:Q155 rdfs:label ""Brazil""@en .
+
+wd:Q173799 rdfs:label ""entertainment""@en .
+
+wd:Q220499 rdfs:label ""streaming media""@en .
+
+wd:Q483639 rdfs:label ""cloud computing""@en .
+
+wd:Q484847 rdfs:label ""e-commerce""@en .
+
+wd:Q624902 rdfs:label ""online advertising""@en .
+
+wd:Q6881511 rdfs:label ""enterprise""@en .
+
+",Which entities are directly linked to Amazonas?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q40040> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Amazonas""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Brazil\""@en""]"
+Amazon_02_02,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q161726 rdfs:label ""multinational corporation""@en .
+
+wd:Q16865769 rdfs:label ""Corner""@en .
+
+wd:Q3884 rdfs:label ""Amazon""@en ;
+    kg:be wd:Q6881511 ;
+    kg:engage wd:Q11660,
+        wd:Q173799,
+        wd:Q220499,
+        wd:Q483639,
+        wd:Q624902 ;
+    kg:engage_in wd:Q484847 .
+
+wd:Q40040 rdfs:label ""Amazonas""@en ;
+    kg:be_of wd:Q155 ;
+    kg:have 1570745.7 .
+
+wd:Q478465 rdfs:label ""North Region""@en .
+
+wd:Q11660 rdfs:label ""artificial intelligence""@en .
+
+wd:Q155 rdfs:label ""Brazil""@en .
+
+wd:Q173799 rdfs:label ""entertainment""@en .
+
+wd:Q220499 rdfs:label ""streaming media""@en .
+
+wd:Q483639 rdfs:label ""cloud computing""@en .
+
+wd:Q484847 rdfs:label ""e-commerce""@en .
+
+wd:Q624902 rdfs:label ""online advertising""@en .
+
+wd:Q6881511 rdfs:label ""enterprise""@en .
+
+",Which predicates occur in direct relations involving Amazonas?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q40040> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Amazonas""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be_of\"""", ""\""have\"""", ""\""label\""""]"
+Amazon_02_03,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q161726 rdfs:label ""multinational corporation""@en .
+
+wd:Q16865769 rdfs:label ""Corner""@en .
+
+wd:Q3884 rdfs:label ""Amazon""@en ;
+    kg:be wd:Q6881511 ;
+    kg:engage wd:Q11660,
+        wd:Q173799,
+        wd:Q220499,
+        wd:Q483639,
+        wd:Q624902 ;
+    kg:engage_in wd:Q484847 .
+
+wd:Q40040 rdfs:label ""Amazonas""@en ;
+    kg:be_of wd:Q155 ;
+    kg:have 1570745.7 .
+
+wd:Q478465 rdfs:label ""North Region""@en .
+
+wd:Q11660 rdfs:label ""artificial intelligence""@en .
+
+wd:Q155 rdfs:label ""Brazil""@en .
+
+wd:Q173799 rdfs:label ""entertainment""@en .
+
+wd:Q220499 rdfs:label ""streaming media""@en .
+
+wd:Q483639 rdfs:label ""cloud computing""@en .
+
+wd:Q484847 rdfs:label ""e-commerce""@en .
+
+wd:Q624902 rdfs:label ""online advertising""@en .
+
+wd:Q6881511 rdfs:label ""enterprise""@en .
+
+",Is the Wikidata identifier Q40040 of Amazonas present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q40040> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q40040>""]"
+Forest_Woodland_01_01,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1115575 rdfs:label ""civil parish""@en .
+
+wd:Q12886 rdfs:label ""Anderlecht""@en .
+
+wd:Q203312 rdfs:label ""Uccle""@en .
+
+wd:Q208713 rdfs:label ""Ixelles""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q23156 rdfs:label ""Devon""@en .
+
+wd:Q237674 rdfs:label ""Saint-Gilles""@en .
+
+wd:Q2615722 rdfs:label ""Woodland""@en ;
+    kg:be wd:Q5084 ;
+    kg:be_in wd:Q739432 ;
+    kg:lie wd:Q684 ;
+    kg:lie_of wd:Q724915 .
+
+wd:Q31 rdfs:label ""Belgium""@en .
+
+wd:Q688377 rdfs:label ""Drogenbos""@en .
+
+wd:Q72946 rdfs:label ""Forest""@en ;
+    kg:be_of wd:Q240 .
+
+wd:Q240 rdfs:label ""Brussels-Capital Region""@en .
+
+wd:Q5084 rdfs:label ""hamlet""@en .
+
+wd:Q684 rdfs:label ""east""@en .
+
+wd:Q724915 rdfs:label ""Ashburton""@en .
+
+wd:Q739432 rdfs:label ""Teignbridge""@en .
+
+",Which entities are directly linked to Forest?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q72946> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Forest""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Brussels-Capital Region\""@en""]"
+Forest_Woodland_01_02,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1115575 rdfs:label ""civil parish""@en .
+
+wd:Q12886 rdfs:label ""Anderlecht""@en .
+
+wd:Q203312 rdfs:label ""Uccle""@en .
+
+wd:Q208713 rdfs:label ""Ixelles""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q23156 rdfs:label ""Devon""@en .
+
+wd:Q237674 rdfs:label ""Saint-Gilles""@en .
+
+wd:Q2615722 rdfs:label ""Woodland""@en ;
+    kg:be wd:Q5084 ;
+    kg:be_in wd:Q739432 ;
+    kg:lie wd:Q684 ;
+    kg:lie_of wd:Q724915 .
+
+wd:Q31 rdfs:label ""Belgium""@en .
+
+wd:Q688377 rdfs:label ""Drogenbos""@en .
+
+wd:Q72946 rdfs:label ""Forest""@en ;
+    kg:be_of wd:Q240 .
+
+wd:Q240 rdfs:label ""Brussels-Capital Region""@en .
+
+wd:Q5084 rdfs:label ""hamlet""@en .
+
+wd:Q684 rdfs:label ""east""@en .
+
+wd:Q724915 rdfs:label ""Ashburton""@en .
+
+wd:Q739432 rdfs:label ""Teignbridge""@en .
+
+",Which predicates occur in direct relations involving Forest?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q72946> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Forest""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be_of\"""", ""\""label\""""]"
+Forest_Woodland_01_03,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1115575 rdfs:label ""civil parish""@en .
+
+wd:Q12886 rdfs:label ""Anderlecht""@en .
+
+wd:Q203312 rdfs:label ""Uccle""@en .
+
+wd:Q208713 rdfs:label ""Ixelles""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q23156 rdfs:label ""Devon""@en .
+
+wd:Q237674 rdfs:label ""Saint-Gilles""@en .
+
+wd:Q2615722 rdfs:label ""Woodland""@en ;
+    kg:be wd:Q5084 ;
+    kg:be_in wd:Q739432 ;
+    kg:lie wd:Q684 ;
+    kg:lie_of wd:Q724915 .
+
+wd:Q31 rdfs:label ""Belgium""@en .
+
+wd:Q688377 rdfs:label ""Drogenbos""@en .
+
+wd:Q72946 rdfs:label ""Forest""@en ;
+    kg:be_of wd:Q240 .
+
+wd:Q240 rdfs:label ""Brussels-Capital Region""@en .
+
+wd:Q5084 rdfs:label ""hamlet""@en .
+
+wd:Q684 rdfs:label ""east""@en .
+
+wd:Q724915 rdfs:label ""Ashburton""@en .
+
+wd:Q739432 rdfs:label ""Teignbridge""@en .
+
+",Is the Wikidata identifier Q72946 of Forest present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q72946> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q72946>""]"
+Forest_Woodland_02_01,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1115575 rdfs:label ""civil parish""@en .
+
+wd:Q12886 rdfs:label ""Anderlecht""@en .
+
+wd:Q203312 rdfs:label ""Uccle""@en .
+
+wd:Q208713 rdfs:label ""Ixelles""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q23156 rdfs:label ""Devon""@en .
+
+wd:Q237674 rdfs:label ""Saint-Gilles""@en .
+
+wd:Q2615722 rdfs:label ""Woodland""@en ;
+    kg:be wd:Q5084 ;
+    kg:be_in wd:Q739432 ;
+    kg:lie wd:Q684 ;
+    kg:lie_of wd:Q724915 .
+
+wd:Q31 rdfs:label ""Belgium""@en .
+
+wd:Q688377 rdfs:label ""Drogenbos""@en .
+
+wd:Q72946 rdfs:label ""Forest""@en ;
+    kg:be_of wd:Q240 .
+
+wd:Q240 rdfs:label ""Brussels-Capital Region""@en .
+
+wd:Q5084 rdfs:label ""hamlet""@en .
+
+wd:Q684 rdfs:label ""east""@en .
+
+wd:Q724915 rdfs:label ""Ashburton""@en .
+
+wd:Q739432 rdfs:label ""Teignbridge""@en .
+
+",Which entities are directly linked to Woodland?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q2615722> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Woodland""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Ashburton\""@en"", ""\""Teignbridge\""@en"", ""\""east\""@en"", ""\""hamlet\""@en""]"
+Forest_Woodland_02_02,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1115575 rdfs:label ""civil parish""@en .
+
+wd:Q12886 rdfs:label ""Anderlecht""@en .
+
+wd:Q203312 rdfs:label ""Uccle""@en .
+
+wd:Q208713 rdfs:label ""Ixelles""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q23156 rdfs:label ""Devon""@en .
+
+wd:Q237674 rdfs:label ""Saint-Gilles""@en .
+
+wd:Q2615722 rdfs:label ""Woodland""@en ;
+    kg:be wd:Q5084 ;
+    kg:be_in wd:Q739432 ;
+    kg:lie wd:Q684 ;
+    kg:lie_of wd:Q724915 .
+
+wd:Q31 rdfs:label ""Belgium""@en .
+
+wd:Q688377 rdfs:label ""Drogenbos""@en .
+
+wd:Q72946 rdfs:label ""Forest""@en ;
+    kg:be_of wd:Q240 .
+
+wd:Q240 rdfs:label ""Brussels-Capital Region""@en .
+
+wd:Q5084 rdfs:label ""hamlet""@en .
+
+wd:Q684 rdfs:label ""east""@en .
+
+wd:Q724915 rdfs:label ""Ashburton""@en .
+
+wd:Q739432 rdfs:label ""Teignbridge""@en .
+
+",Which predicates occur in direct relations involving Woodland?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q2615722> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Woodland""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""label\"""", ""\""lie\"""", ""\""lie_of\""""]"
+Forest_Woodland_02_03,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1115575 rdfs:label ""civil parish""@en .
+
+wd:Q12886 rdfs:label ""Anderlecht""@en .
+
+wd:Q203312 rdfs:label ""Uccle""@en .
+
+wd:Q208713 rdfs:label ""Ixelles""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q23156 rdfs:label ""Devon""@en .
+
+wd:Q237674 rdfs:label ""Saint-Gilles""@en .
+
+wd:Q2615722 rdfs:label ""Woodland""@en ;
+    kg:be wd:Q5084 ;
+    kg:be_in wd:Q739432 ;
+    kg:lie wd:Q684 ;
+    kg:lie_of wd:Q724915 .
+
+wd:Q31 rdfs:label ""Belgium""@en .
+
+wd:Q688377 rdfs:label ""Drogenbos""@en .
+
+wd:Q72946 rdfs:label ""Forest""@en ;
+    kg:be_of wd:Q240 .
+
+wd:Q240 rdfs:label ""Brussels-Capital Region""@en .
+
+wd:Q5084 rdfs:label ""hamlet""@en .
+
+wd:Q684 rdfs:label ""east""@en .
+
+wd:Q724915 rdfs:label ""Ashburton""@en .
+
+wd:Q739432 rdfs:label ""Teignbridge""@en .
+
+",Is the Wikidata identifier Q2615722 of Woodland present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q2615722> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q2615722>""]"
+House_Building_01_01,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q182612 rdfs:label ""plumbing""@en .
+
+wd:Q206615 rdfs:label ""building material""@en .
+
+wd:Q207961 rdfs:label ""shape""@en .
+
+wd:Q214609 rdfs:label ""material""@en .
+
+wd:Q22657 rdfs:label ""concrete""@en .
+
+wd:Q287 rdfs:label ""wood""@en .
+
+wd:Q36793538 rdfs:label ""diversity""@en .
+
+wd:Q3947 rdfs:label ""house""@en ;
+    kg:be wd:Q41176 ;
+    kg:outfit wd:Q173725 ;
+    kg:range_in wd:Q723897 .
+
+wd:Q42948 rdfs:label ""wall""@en .
+
+wd:Q4311765 rdfs:label ""heating""@en .
+
+wd:Q5784097 rdfs:label ""hut""@en .
+
+wd:Q58778 rdfs:label ""system""@en .
+
+wd:Q813912 rdfs:label ""condition""@en .
+
+wd:Q83405 rdfs:label ""factory""@en .
+
+wd:Q309 rdfs:label ""history""@en .
+
+wd:Q41176 rdfs:label ""building""@en ;
+    kg:adapt_in wd:Q14859560 ;
+    kg:adapt_throughout wd:Q309 ;
+    kg:be wd:Q811979 ;
+    kg:be_with wd:Q83180 ;
+    kg:land wd:Q1575388,
+        wd:Q2574811 .
+
+wd:Q811979 rdfs:label ""built structure""@en .
+
+wd:Q83180 rdfs:label ""roof""@en .
+
+",Which entities are directly linked to house?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q3947> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""house""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""building\""@en"", ""<http://www.wikidata.org/entity/Q173725>"", ""<http://www.wikidata.org/entity/Q723897>""]"
+House_Building_01_02,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q182612 rdfs:label ""plumbing""@en .
+
+wd:Q206615 rdfs:label ""building material""@en .
+
+wd:Q207961 rdfs:label ""shape""@en .
+
+wd:Q214609 rdfs:label ""material""@en .
+
+wd:Q22657 rdfs:label ""concrete""@en .
+
+wd:Q287 rdfs:label ""wood""@en .
+
+wd:Q36793538 rdfs:label ""diversity""@en .
+
+wd:Q3947 rdfs:label ""house""@en ;
+    kg:be wd:Q41176 ;
+    kg:outfit wd:Q173725 ;
+    kg:range_in wd:Q723897 .
+
+wd:Q42948 rdfs:label ""wall""@en .
+
+wd:Q4311765 rdfs:label ""heating""@en .
+
+wd:Q5784097 rdfs:label ""hut""@en .
+
+wd:Q58778 rdfs:label ""system""@en .
+
+wd:Q813912 rdfs:label ""condition""@en .
+
+wd:Q83405 rdfs:label ""factory""@en .
+
+wd:Q309 rdfs:label ""history""@en .
+
+wd:Q41176 rdfs:label ""building""@en ;
+    kg:adapt_in wd:Q14859560 ;
+    kg:adapt_throughout wd:Q309 ;
+    kg:be wd:Q811979 ;
+    kg:be_with wd:Q83180 ;
+    kg:land wd:Q1575388,
+        wd:Q2574811 .
+
+wd:Q811979 rdfs:label ""built structure""@en .
+
+wd:Q83180 rdfs:label ""roof""@en .
+
+",Which predicates occur in direct relations involving house?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q3947> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""house""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""label\"""", ""\""outfit\"""", ""\""range_in\""""]"
+House_Building_01_03,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q182612 rdfs:label ""plumbing""@en .
+
+wd:Q206615 rdfs:label ""building material""@en .
+
+wd:Q207961 rdfs:label ""shape""@en .
+
+wd:Q214609 rdfs:label ""material""@en .
+
+wd:Q22657 rdfs:label ""concrete""@en .
+
+wd:Q287 rdfs:label ""wood""@en .
+
+wd:Q36793538 rdfs:label ""diversity""@en .
+
+wd:Q3947 rdfs:label ""house""@en ;
+    kg:be wd:Q41176 ;
+    kg:outfit wd:Q173725 ;
+    kg:range_in wd:Q723897 .
+
+wd:Q42948 rdfs:label ""wall""@en .
+
+wd:Q4311765 rdfs:label ""heating""@en .
+
+wd:Q5784097 rdfs:label ""hut""@en .
+
+wd:Q58778 rdfs:label ""system""@en .
+
+wd:Q813912 rdfs:label ""condition""@en .
+
+wd:Q83405 rdfs:label ""factory""@en .
+
+wd:Q309 rdfs:label ""history""@en .
+
+wd:Q41176 rdfs:label ""building""@en ;
+    kg:adapt_in wd:Q14859560 ;
+    kg:adapt_throughout wd:Q309 ;
+    kg:be wd:Q811979 ;
+    kg:be_with wd:Q83180 ;
+    kg:land wd:Q1575388,
+        wd:Q2574811 .
+
+wd:Q811979 rdfs:label ""built structure""@en .
+
+wd:Q83180 rdfs:label ""roof""@en .
+
+",Is the Wikidata identifier Q3947 of house present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q3947> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q3947>""]"
+House_Building_02_01,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q182612 rdfs:label ""plumbing""@en .
+
+wd:Q206615 rdfs:label ""building material""@en .
+
+wd:Q207961 rdfs:label ""shape""@en .
+
+wd:Q214609 rdfs:label ""material""@en .
+
+wd:Q22657 rdfs:label ""concrete""@en .
+
+wd:Q287 rdfs:label ""wood""@en .
+
+wd:Q36793538 rdfs:label ""diversity""@en .
+
+wd:Q3947 rdfs:label ""house""@en ;
+    kg:be wd:Q41176 ;
+    kg:outfit wd:Q173725 ;
+    kg:range_in wd:Q723897 .
+
+wd:Q42948 rdfs:label ""wall""@en .
+
+wd:Q4311765 rdfs:label ""heating""@en .
+
+wd:Q5784097 rdfs:label ""hut""@en .
+
+wd:Q58778 rdfs:label ""system""@en .
+
+wd:Q813912 rdfs:label ""condition""@en .
+
+wd:Q83405 rdfs:label ""factory""@en .
+
+wd:Q309 rdfs:label ""history""@en .
+
+wd:Q41176 rdfs:label ""building""@en ;
+    kg:adapt_in wd:Q14859560 ;
+    kg:adapt_throughout wd:Q309 ;
+    kg:be wd:Q811979 ;
+    kg:be_with wd:Q83180 ;
+    kg:land wd:Q1575388,
+        wd:Q2574811 .
+
+wd:Q811979 rdfs:label ""built structure""@en .
+
+wd:Q83180 rdfs:label ""roof""@en .
+
+",Which entities are directly linked to building?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q41176> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""building""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en"", ""<http://www.wikidata.org/entity/Q14859560>"", ""<http://www.wikidata.org/entity/Q1575388>"", ""<http://www.wikidata.org/entity/Q2574811>""]"
+House_Building_02_02,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q182612 rdfs:label ""plumbing""@en .
+
+wd:Q206615 rdfs:label ""building material""@en .
+
+wd:Q207961 rdfs:label ""shape""@en .
+
+wd:Q214609 rdfs:label ""material""@en .
+
+wd:Q22657 rdfs:label ""concrete""@en .
+
+wd:Q287 rdfs:label ""wood""@en .
+
+wd:Q36793538 rdfs:label ""diversity""@en .
+
+wd:Q3947 rdfs:label ""house""@en ;
+    kg:be wd:Q41176 ;
+    kg:outfit wd:Q173725 ;
+    kg:range_in wd:Q723897 .
+
+wd:Q42948 rdfs:label ""wall""@en .
+
+wd:Q4311765 rdfs:label ""heating""@en .
+
+wd:Q5784097 rdfs:label ""hut""@en .
+
+wd:Q58778 rdfs:label ""system""@en .
+
+wd:Q813912 rdfs:label ""condition""@en .
+
+wd:Q83405 rdfs:label ""factory""@en .
+
+wd:Q309 rdfs:label ""history""@en .
+
+wd:Q41176 rdfs:label ""building""@en ;
+    kg:adapt_in wd:Q14859560 ;
+    kg:adapt_throughout wd:Q309 ;
+    kg:be wd:Q811979 ;
+    kg:be_with wd:Q83180 ;
+    kg:land wd:Q1575388,
+        wd:Q2574811 .
+
+wd:Q811979 rdfs:label ""built structure""@en .
+
+wd:Q83180 rdfs:label ""roof""@en .
+
+",Which predicates occur in direct relations involving building?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q41176> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""building""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""adapt_in\"""", ""\""adapt_throughout\"""", ""\""be\"""", ""\""be_with\"""", ""\""label\"""", ""\""land\""""]"
+House_Building_02_03,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q182612 rdfs:label ""plumbing""@en .
+
+wd:Q206615 rdfs:label ""building material""@en .
+
+wd:Q207961 rdfs:label ""shape""@en .
+
+wd:Q214609 rdfs:label ""material""@en .
+
+wd:Q22657 rdfs:label ""concrete""@en .
+
+wd:Q287 rdfs:label ""wood""@en .
+
+wd:Q36793538 rdfs:label ""diversity""@en .
+
+wd:Q3947 rdfs:label ""house""@en ;
+    kg:be wd:Q41176 ;
+    kg:outfit wd:Q173725 ;
+    kg:range_in wd:Q723897 .
+
+wd:Q42948 rdfs:label ""wall""@en .
+
+wd:Q4311765 rdfs:label ""heating""@en .
+
+wd:Q5784097 rdfs:label ""hut""@en .
+
+wd:Q58778 rdfs:label ""system""@en .
+
+wd:Q813912 rdfs:label ""condition""@en .
+
+wd:Q83405 rdfs:label ""factory""@en .
+
+wd:Q309 rdfs:label ""history""@en .
+
+wd:Q41176 rdfs:label ""building""@en ;
+    kg:adapt_in wd:Q14859560 ;
+    kg:adapt_throughout wd:Q309 ;
+    kg:be wd:Q811979 ;
+    kg:be_with wd:Q83180 ;
+    kg:land wd:Q1575388,
+        wd:Q2574811 .
+
+wd:Q811979 rdfs:label ""built structure""@en .
+
+wd:Q83180 rdfs:label ""roof""@en .
+
+",Is the Wikidata identifier Q41176 of building present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q41176> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q41176>""]"
+Lake_Pond_01_01,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1349417 rdfs:label ""Earth's surface""@en .
+
+wd:Q15324 rdfs:label ""body of water""@en .
+
+wd:Q170321 rdfs:label ""wetland""@en .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q23397 rdfs:label ""lake""@en ;
+    kg:be wd:Q12581627 ;
+    kg:surround_by wd:Q1470363 .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q813672 rdfs:label ""basin""@en .
+
+wd:Q12719646 rdfs:label ""pond""@en ;
+    kg:be wd:Q11573,
+        wd:Q42817 ;
+    kg:cover_by wd:Q187997 ;
+    kg:distinguish wd:Q7150 ;
+    kg:distinguish_of wd:Q12719646 ;
+    kg:have wd:Q930412 ;
+    kg:pool wd:Q12581627 .
+
+wd:Q1470363 rdfs:label ""Dry""@en .
+
+wd:Q187997 rdfs:label ""vegetation""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q930412 rdfs:label ""depth""@en .
+
+",Which entities are directly linked to lake?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q23397> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""lake""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Dry\""@en"", ""<http://www.wikidata.org/entity/Q12581627>""]"
+Lake_Pond_01_02,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1349417 rdfs:label ""Earth's surface""@en .
+
+wd:Q15324 rdfs:label ""body of water""@en .
+
+wd:Q170321 rdfs:label ""wetland""@en .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q23397 rdfs:label ""lake""@en ;
+    kg:be wd:Q12581627 ;
+    kg:surround_by wd:Q1470363 .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q813672 rdfs:label ""basin""@en .
+
+wd:Q12719646 rdfs:label ""pond""@en ;
+    kg:be wd:Q11573,
+        wd:Q42817 ;
+    kg:cover_by wd:Q187997 ;
+    kg:distinguish wd:Q7150 ;
+    kg:distinguish_of wd:Q12719646 ;
+    kg:have wd:Q930412 ;
+    kg:pool wd:Q12581627 .
+
+wd:Q1470363 rdfs:label ""Dry""@en .
+
+wd:Q187997 rdfs:label ""vegetation""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q930412 rdfs:label ""depth""@en .
+
+",Which predicates occur in direct relations involving lake?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q23397> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""lake""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""label\"""", ""\""surround_by\""""]"
+Lake_Pond_01_03,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1349417 rdfs:label ""Earth's surface""@en .
+
+wd:Q15324 rdfs:label ""body of water""@en .
+
+wd:Q170321 rdfs:label ""wetland""@en .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q23397 rdfs:label ""lake""@en ;
+    kg:be wd:Q12581627 ;
+    kg:surround_by wd:Q1470363 .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q813672 rdfs:label ""basin""@en .
+
+wd:Q12719646 rdfs:label ""pond""@en ;
+    kg:be wd:Q11573,
+        wd:Q42817 ;
+    kg:cover_by wd:Q187997 ;
+    kg:distinguish wd:Q7150 ;
+    kg:distinguish_of wd:Q12719646 ;
+    kg:have wd:Q930412 ;
+    kg:pool wd:Q12581627 .
+
+wd:Q1470363 rdfs:label ""Dry""@en .
+
+wd:Q187997 rdfs:label ""vegetation""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q930412 rdfs:label ""depth""@en .
+
+",Is the Wikidata identifier Q23397 of lake present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q23397> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q23397>""]"
+Lake_Pond_02_01,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1349417 rdfs:label ""Earth's surface""@en .
+
+wd:Q15324 rdfs:label ""body of water""@en .
+
+wd:Q170321 rdfs:label ""wetland""@en .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q23397 rdfs:label ""lake""@en ;
+    kg:be wd:Q12581627 ;
+    kg:surround_by wd:Q1470363 .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q813672 rdfs:label ""basin""@en .
+
+wd:Q12719646 rdfs:label ""pond""@en ;
+    kg:be wd:Q11573,
+        wd:Q42817 ;
+    kg:cover_by wd:Q187997 ;
+    kg:distinguish wd:Q7150 ;
+    kg:distinguish_of wd:Q12719646 ;
+    kg:have wd:Q930412 ;
+    kg:pool wd:Q12581627 .
+
+wd:Q1470363 rdfs:label ""Dry""@en .
+
+wd:Q187997 rdfs:label ""vegetation""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q930412 rdfs:label ""depth""@en .
+
+",Which entities are directly linked to pond?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q12719646> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""pond""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en"", ""<http://www.wikidata.org/entity/Q11573>"", ""<http://www.wikidata.org/entity/Q12581627>"", ""<http://www.wikidata.org/entity/Q42817>""]"
+Lake_Pond_02_02,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1349417 rdfs:label ""Earth's surface""@en .
+
+wd:Q15324 rdfs:label ""body of water""@en .
+
+wd:Q170321 rdfs:label ""wetland""@en .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q23397 rdfs:label ""lake""@en ;
+    kg:be wd:Q12581627 ;
+    kg:surround_by wd:Q1470363 .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q813672 rdfs:label ""basin""@en .
+
+wd:Q12719646 rdfs:label ""pond""@en ;
+    kg:be wd:Q11573,
+        wd:Q42817 ;
+    kg:cover_by wd:Q187997 ;
+    kg:distinguish wd:Q7150 ;
+    kg:distinguish_of wd:Q12719646 ;
+    kg:have wd:Q930412 ;
+    kg:pool wd:Q12581627 .
+
+wd:Q1470363 rdfs:label ""Dry""@en .
+
+wd:Q187997 rdfs:label ""vegetation""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q930412 rdfs:label ""depth""@en .
+
+",Which predicates occur in direct relations involving pond?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q12719646> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""pond""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""cover_by\"""", ""\""distinguish\"""", ""\""distinguish_of\"""", ""\""have\"""", ""\""label\"""", ""\""pool\""""]"
+Lake_Pond_02_03,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1349417 rdfs:label ""Earth's surface""@en .
+
+wd:Q15324 rdfs:label ""body of water""@en .
+
+wd:Q170321 rdfs:label ""wetland""@en .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q23397 rdfs:label ""lake""@en ;
+    kg:be wd:Q12581627 ;
+    kg:surround_by wd:Q1470363 .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q813672 rdfs:label ""basin""@en .
+
+wd:Q12719646 rdfs:label ""pond""@en ;
+    kg:be wd:Q11573,
+        wd:Q42817 ;
+    kg:cover_by wd:Q187997 ;
+    kg:distinguish wd:Q7150 ;
+    kg:distinguish_of wd:Q12719646 ;
+    kg:have wd:Q930412 ;
+    kg:pool wd:Q12581627 .
+
+wd:Q1470363 rdfs:label ""Dry""@en .
+
+wd:Q187997 rdfs:label ""vegetation""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q930412 rdfs:label ""depth""@en .
+
+",Is the Wikidata identifier Q12719646 of pond present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q12719646> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q12719646>""]"
+Mercury_01_01,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1231263 rdfs:label ""Mercury""@en ;
+    kg:be wd:Q484170 ;
+    kg:be_in wd:Q82794 ;
+    kg:be_of wd:Q2828331 ;
+    kg:be_to wd:Q159469 .
+
+wd:Q12745 rdfs:label ""Savoie""@en .
+
+wd:Q13235160 rdfs:label ""manufacturer""@en .
+
+wd:Q142 rdfs:label ""France""@en .
+
+wd:Q18639 rdfs:label ""1939""@en .
+
+wd:Q216796 rdfs:label ""Lincoln Motor Company""@en .
+
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+
+wd:Q613883 rdfs:label ""Mercury""@en ;
+    kg:be_of wd:Q1420 ;
+    kg:bridge wd:Q175081 ;
+    kg:create_by wd:Q552844 ;
+    kg:create_in wd:Q18645 ;
+    kg:produce_between wd:Q1994 ;
+    kg:produce_by wd:Q6881511 .
+
+wd:Q1420 rdfs:label ""car""@en .
+
+wd:Q159469 rdfs:label ""Albertville""@en .
+
+wd:Q18645 rdfs:label ""1938""@en .
+
+wd:Q1994 rdfs:label ""2011""@en .
+
+wd:Q484170 rdfs:label ""commune of France""@en .
+
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+
+wd:Q82794 rdfs:label ""region""@en .
+
+",Which entities are directly linked to Mercury (automobile)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q613883> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q2828331>"", ""<http://www.wikidata.org/entity/Q6881511>""]"
+Mercury_01_02,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1231263 rdfs:label ""Mercury""@en ;
+    kg:be wd:Q484170 ;
+    kg:be_in wd:Q82794 ;
+    kg:be_of wd:Q2828331 ;
+    kg:be_to wd:Q159469 .
+
+wd:Q12745 rdfs:label ""Savoie""@en .
+
+wd:Q13235160 rdfs:label ""manufacturer""@en .
+
+wd:Q142 rdfs:label ""France""@en .
+
+wd:Q18639 rdfs:label ""1939""@en .
+
+wd:Q216796 rdfs:label ""Lincoln Motor Company""@en .
+
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+
+wd:Q613883 rdfs:label ""Mercury""@en ;
+    kg:be_of wd:Q1420 ;
+    kg:bridge wd:Q175081 ;
+    kg:create_by wd:Q552844 ;
+    kg:create_in wd:Q18645 ;
+    kg:produce_between wd:Q1994 ;
+    kg:produce_by wd:Q6881511 .
+
+wd:Q1420 rdfs:label ""car""@en .
+
+wd:Q159469 rdfs:label ""Albertville""@en .
+
+wd:Q18645 rdfs:label ""1938""@en .
+
+wd:Q1994 rdfs:label ""2011""@en .
+
+wd:Q484170 rdfs:label ""commune of France""@en .
+
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+
+wd:Q82794 rdfs:label ""region""@en .
+
+",Which predicates occur in direct relations involving Mercury (automobile)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q613883> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""label\"""", ""\""produce_between\"""", ""\""produce_by\""""]"
+Mercury_01_03,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1231263 rdfs:label ""Mercury""@en ;
+    kg:be wd:Q484170 ;
+    kg:be_in wd:Q82794 ;
+    kg:be_of wd:Q2828331 ;
+    kg:be_to wd:Q159469 .
+
+wd:Q12745 rdfs:label ""Savoie""@en .
+
+wd:Q13235160 rdfs:label ""manufacturer""@en .
+
+wd:Q142 rdfs:label ""France""@en .
+
+wd:Q18639 rdfs:label ""1939""@en .
+
+wd:Q216796 rdfs:label ""Lincoln Motor Company""@en .
+
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+
+wd:Q613883 rdfs:label ""Mercury""@en ;
+    kg:be_of wd:Q1420 ;
+    kg:bridge wd:Q175081 ;
+    kg:create_by wd:Q552844 ;
+    kg:create_in wd:Q18645 ;
+    kg:produce_between wd:Q1994 ;
+    kg:produce_by wd:Q6881511 .
+
+wd:Q1420 rdfs:label ""car""@en .
+
+wd:Q159469 rdfs:label ""Albertville""@en .
+
+wd:Q18645 rdfs:label ""1938""@en .
+
+wd:Q1994 rdfs:label ""2011""@en .
+
+wd:Q484170 rdfs:label ""commune of France""@en .
+
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+
+wd:Q82794 rdfs:label ""region""@en .
+
+",Is the Wikidata identifier Q613883 of Mercury (automobile) present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q613883> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q613883>""]"
+Mercury_02_01,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1231263 rdfs:label ""Mercury""@en ;
+    kg:be wd:Q484170 ;
+    kg:be_in wd:Q82794 ;
+    kg:be_of wd:Q2828331 ;
+    kg:be_to wd:Q159469 .
+
+wd:Q12745 rdfs:label ""Savoie""@en .
+
+wd:Q13235160 rdfs:label ""manufacturer""@en .
+
+wd:Q142 rdfs:label ""France""@en .
+
+wd:Q18639 rdfs:label ""1939""@en .
+
+wd:Q216796 rdfs:label ""Lincoln Motor Company""@en .
+
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+
+wd:Q613883 rdfs:label ""Mercury""@en ;
+    kg:be_of wd:Q1420 ;
+    kg:bridge wd:Q175081 ;
+    kg:create_by wd:Q552844 ;
+    kg:create_in wd:Q18645 ;
+    kg:produce_between wd:Q1994 ;
+    kg:produce_by wd:Q6881511 .
+
+wd:Q1420 rdfs:label ""car""@en .
+
+wd:Q159469 rdfs:label ""Albertville""@en .
+
+wd:Q18645 rdfs:label ""1938""@en .
+
+wd:Q1994 rdfs:label ""2011""@en .
+
+wd:Q484170 rdfs:label ""commune of France""@en .
+
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+
+wd:Q82794 rdfs:label ""region""@en .
+
+","Which entities are directly linked to Mercury, Savoie?","PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q1231263> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q2828331>"", ""<http://www.wikidata.org/entity/Q6881511>""]"
+Mercury_02_02,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1231263 rdfs:label ""Mercury""@en ;
+    kg:be wd:Q484170 ;
+    kg:be_in wd:Q82794 ;
+    kg:be_of wd:Q2828331 ;
+    kg:be_to wd:Q159469 .
+
+wd:Q12745 rdfs:label ""Savoie""@en .
+
+wd:Q13235160 rdfs:label ""manufacturer""@en .
+
+wd:Q142 rdfs:label ""France""@en .
+
+wd:Q18639 rdfs:label ""1939""@en .
+
+wd:Q216796 rdfs:label ""Lincoln Motor Company""@en .
+
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+
+wd:Q613883 rdfs:label ""Mercury""@en ;
+    kg:be_of wd:Q1420 ;
+    kg:bridge wd:Q175081 ;
+    kg:create_by wd:Q552844 ;
+    kg:create_in wd:Q18645 ;
+    kg:produce_between wd:Q1994 ;
+    kg:produce_by wd:Q6881511 .
+
+wd:Q1420 rdfs:label ""car""@en .
+
+wd:Q159469 rdfs:label ""Albertville""@en .
+
+wd:Q18645 rdfs:label ""1938""@en .
+
+wd:Q1994 rdfs:label ""2011""@en .
+
+wd:Q484170 rdfs:label ""commune of France""@en .
+
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+
+wd:Q82794 rdfs:label ""region""@en .
+
+","Which predicates occur in direct relations involving Mercury, Savoie?","PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q1231263> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""label\"""", ""\""produce_between\"""", ""\""produce_by\""""]"
+Mercury_02_03,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1231263 rdfs:label ""Mercury""@en ;
+    kg:be wd:Q484170 ;
+    kg:be_in wd:Q82794 ;
+    kg:be_of wd:Q2828331 ;
+    kg:be_to wd:Q159469 .
+
+wd:Q12745 rdfs:label ""Savoie""@en .
+
+wd:Q13235160 rdfs:label ""manufacturer""@en .
+
+wd:Q142 rdfs:label ""France""@en .
+
+wd:Q18639 rdfs:label ""1939""@en .
+
+wd:Q216796 rdfs:label ""Lincoln Motor Company""@en .
+
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+
+wd:Q613883 rdfs:label ""Mercury""@en ;
+    kg:be_of wd:Q1420 ;
+    kg:bridge wd:Q175081 ;
+    kg:create_by wd:Q552844 ;
+    kg:create_in wd:Q18645 ;
+    kg:produce_between wd:Q1994 ;
+    kg:produce_by wd:Q6881511 .
+
+wd:Q1420 rdfs:label ""car""@en .
+
+wd:Q159469 rdfs:label ""Albertville""@en .
+
+wd:Q18645 rdfs:label ""1938""@en .
+
+wd:Q1994 rdfs:label ""2011""@en .
+
+wd:Q484170 rdfs:label ""commune of France""@en .
+
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+
+wd:Q82794 rdfs:label ""region""@en .
+
+","Is the Wikidata identifier Q1231263 of Mercury, Savoie present in the graph?","SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q1231263> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q1231263>""]"
+Mountain_Hill_01_01,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q101352 rdfs:label ""family name""@en .
+
+wd:Q106589819 rdfs:label ""elevation""@en .
+
+wd:Q22 rdfs:label ""Scotland""@en .
+
+wd:Q8502 rdfs:label ""mountain""@en ;
+    kg:be wd:Q13196193 ;
+    kg:be_of wd:Q7201252 ;
+    kg:consider_than wd:Q54050 ;
+    kg:expose wd:Q570309 ;
+    kg:have wd:Q9344831 .
+
+wd:Q973239 rdfs:label ""Hill""@en ;
+    kg:be wd:Q28469746 ;
+    kg:be_in wd:Q30 ;
+    kg:be_of wd:Q21 .
+
+wd:Q13196193 rdfs:label ""part""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q28469746 rdfs:label ""thirty-sixth""@en .
+
+wd:Q30 rdfs:label ""United States""@en .
+
+wd:Q54050 rdfs:label ""hill""@en .
+
+wd:Q570309 rdfs:label ""bedrock""@en .
+
+wd:Q7201252 rdfs:label ""planetary surface""@en .
+
+wd:Q9344831 rdfs:label ""Steep""@en .
+
+",Which entities are directly linked to mountain?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q8502> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""mountain""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Steep\""@en"", ""\""bedrock\""@en"", ""\""hill\""@en"", ""\""part\""@en"", ""\""planetary surface\""@en""]"
+Mountain_Hill_01_02,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q101352 rdfs:label ""family name""@en .
+
+wd:Q106589819 rdfs:label ""elevation""@en .
+
+wd:Q22 rdfs:label ""Scotland""@en .
+
+wd:Q8502 rdfs:label ""mountain""@en ;
+    kg:be wd:Q13196193 ;
+    kg:be_of wd:Q7201252 ;
+    kg:consider_than wd:Q54050 ;
+    kg:expose wd:Q570309 ;
+    kg:have wd:Q9344831 .
+
+wd:Q973239 rdfs:label ""Hill""@en ;
+    kg:be wd:Q28469746 ;
+    kg:be_in wd:Q30 ;
+    kg:be_of wd:Q21 .
+
+wd:Q13196193 rdfs:label ""part""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q28469746 rdfs:label ""thirty-sixth""@en .
+
+wd:Q30 rdfs:label ""United States""@en .
+
+wd:Q54050 rdfs:label ""hill""@en .
+
+wd:Q570309 rdfs:label ""bedrock""@en .
+
+wd:Q7201252 rdfs:label ""planetary surface""@en .
+
+wd:Q9344831 rdfs:label ""Steep""@en .
+
+",Which predicates occur in direct relations involving mountain?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q8502> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""mountain""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""expose\"""", ""\""have\"""", ""\""label\""""]"
+Mountain_Hill_01_03,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q101352 rdfs:label ""family name""@en .
+
+wd:Q106589819 rdfs:label ""elevation""@en .
+
+wd:Q22 rdfs:label ""Scotland""@en .
+
+wd:Q8502 rdfs:label ""mountain""@en ;
+    kg:be wd:Q13196193 ;
+    kg:be_of wd:Q7201252 ;
+    kg:consider_than wd:Q54050 ;
+    kg:expose wd:Q570309 ;
+    kg:have wd:Q9344831 .
+
+wd:Q973239 rdfs:label ""Hill""@en ;
+    kg:be wd:Q28469746 ;
+    kg:be_in wd:Q30 ;
+    kg:be_of wd:Q21 .
+
+wd:Q13196193 rdfs:label ""part""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q28469746 rdfs:label ""thirty-sixth""@en .
+
+wd:Q30 rdfs:label ""United States""@en .
+
+wd:Q54050 rdfs:label ""hill""@en .
+
+wd:Q570309 rdfs:label ""bedrock""@en .
+
+wd:Q7201252 rdfs:label ""planetary surface""@en .
+
+wd:Q9344831 rdfs:label ""Steep""@en .
+
+",Is the Wikidata identifier Q8502 of mountain present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q8502> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q8502>""]"
+Mountain_Hill_02_01,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q101352 rdfs:label ""family name""@en .
+
+wd:Q106589819 rdfs:label ""elevation""@en .
+
+wd:Q22 rdfs:label ""Scotland""@en .
+
+wd:Q8502 rdfs:label ""mountain""@en ;
+    kg:be wd:Q13196193 ;
+    kg:be_of wd:Q7201252 ;
+    kg:consider_than wd:Q54050 ;
+    kg:expose wd:Q570309 ;
+    kg:have wd:Q9344831 .
+
+wd:Q973239 rdfs:label ""Hill""@en ;
+    kg:be wd:Q28469746 ;
+    kg:be_in wd:Q30 ;
+    kg:be_of wd:Q21 .
+
+wd:Q13196193 rdfs:label ""part""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q28469746 rdfs:label ""thirty-sixth""@en .
+
+wd:Q30 rdfs:label ""United States""@en .
+
+wd:Q54050 rdfs:label ""hill""@en .
+
+wd:Q570309 rdfs:label ""bedrock""@en .
+
+wd:Q7201252 rdfs:label ""planetary surface""@en .
+
+wd:Q9344831 rdfs:label ""Steep""@en .
+
+",Which entities are directly linked to Hill?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q973239> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Hill""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""England\""@en"", ""\""United States\""@en"", ""\""mountain\""@en"", ""\""thirty-sixth\""@en""]"
+Mountain_Hill_02_02,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q101352 rdfs:label ""family name""@en .
+
+wd:Q106589819 rdfs:label ""elevation""@en .
+
+wd:Q22 rdfs:label ""Scotland""@en .
+
+wd:Q8502 rdfs:label ""mountain""@en ;
+    kg:be wd:Q13196193 ;
+    kg:be_of wd:Q7201252 ;
+    kg:consider_than wd:Q54050 ;
+    kg:expose wd:Q570309 ;
+    kg:have wd:Q9344831 .
+
+wd:Q973239 rdfs:label ""Hill""@en ;
+    kg:be wd:Q28469746 ;
+    kg:be_in wd:Q30 ;
+    kg:be_of wd:Q21 .
+
+wd:Q13196193 rdfs:label ""part""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q28469746 rdfs:label ""thirty-sixth""@en .
+
+wd:Q30 rdfs:label ""United States""@en .
+
+wd:Q54050 rdfs:label ""hill""@en .
+
+wd:Q570309 rdfs:label ""bedrock""@en .
+
+wd:Q7201252 rdfs:label ""planetary surface""@en .
+
+wd:Q9344831 rdfs:label ""Steep""@en .
+
+",Which predicates occur in direct relations involving Hill?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q973239> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Hill""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""label\""""]"
+Mountain_Hill_02_03,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q101352 rdfs:label ""family name""@en .
+
+wd:Q106589819 rdfs:label ""elevation""@en .
+
+wd:Q22 rdfs:label ""Scotland""@en .
+
+wd:Q8502 rdfs:label ""mountain""@en ;
+    kg:be wd:Q13196193 ;
+    kg:be_of wd:Q7201252 ;
+    kg:consider_than wd:Q54050 ;
+    kg:expose wd:Q570309 ;
+    kg:have wd:Q9344831 .
+
+wd:Q973239 rdfs:label ""Hill""@en ;
+    kg:be wd:Q28469746 ;
+    kg:be_in wd:Q30 ;
+    kg:be_of wd:Q21 .
+
+wd:Q13196193 rdfs:label ""part""@en .
+
+wd:Q21 rdfs:label ""England""@en .
+
+wd:Q28469746 rdfs:label ""thirty-sixth""@en .
+
+wd:Q30 rdfs:label ""United States""@en .
+
+wd:Q54050 rdfs:label ""hill""@en .
+
+wd:Q570309 rdfs:label ""bedrock""@en .
+
+wd:Q7201252 rdfs:label ""planetary surface""@en .
+
+wd:Q9344831 rdfs:label ""Steep""@en .
+
+",Is the Wikidata identifier Q973239 of Hill present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q973239> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q973239>""]"
+Python_01_01,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1199356 rdfs:label ""standard library""@en .
+
+wd:Q1268978 rdfs:label ""dynamic typing""@en .
+
+wd:Q128751 rdfs:label ""source code""@en .
+
+wd:Q1820650 rdfs:label ""readability""@en .
+
+wd:Q188267 rdfs:label ""programming paradigm""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:be wd:Q34740 ;
+    kg:be_native_to wd:Q10374615,
+        wd:Q186198,
+        wd:Q399984,
+        wd:Q42530 ;
+    kg:constrict wd:Q2102 ;
+    kg:constrict_in wd:Q184018 ;
+    kg:propose_for wd:Q3437312 ;
+    kg:propose_in wd:Q6887 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:be wd:Q211496 ;
+    kg:program_on wd:Q79872 .
+
+wd:Q322202 rdfs:label ""garbage collection""@en .
+
+wd:Q35409 rdfs:label ""family""@en .
+
+wd:Q508291 rdfs:label ""simplicity""@en .
+
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+wd:Q9143 rdfs:label ""programming language""@en .
+
+wd:Q10374615 rdfs:label ""subtropics""@en .
+
+wd:Q186198 rdfs:label ""Eastern Hemisphere""@en .
+
+wd:Q2102 rdfs:label ""snake""@en .
+
+wd:Q211496 rdfs:label ""high-level programming language""@en .
+
+wd:Q34740 rdfs:label ""genus""@en .
+
+wd:Q399984 rdfs:label ""hemisphere of the Earth""@en .
+
+wd:Q42530 rdfs:label ""tropics""@en .
+
+wd:Q6887 rdfs:label ""1803""@en .
+
+wd:Q79872 rdfs:label ""object-oriented programming""@en .
+
+",Which entities are directly linked to Python (programming language)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q28865> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Python""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]"
+Python_01_02,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1199356 rdfs:label ""standard library""@en .
+
+wd:Q1268978 rdfs:label ""dynamic typing""@en .
+
+wd:Q128751 rdfs:label ""source code""@en .
+
+wd:Q1820650 rdfs:label ""readability""@en .
+
+wd:Q188267 rdfs:label ""programming paradigm""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:be wd:Q34740 ;
+    kg:be_native_to wd:Q10374615,
+        wd:Q186198,
+        wd:Q399984,
+        wd:Q42530 ;
+    kg:constrict wd:Q2102 ;
+    kg:constrict_in wd:Q184018 ;
+    kg:propose_for wd:Q3437312 ;
+    kg:propose_in wd:Q6887 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:be wd:Q211496 ;
+    kg:program_on wd:Q79872 .
+
+wd:Q322202 rdfs:label ""garbage collection""@en .
+
+wd:Q35409 rdfs:label ""family""@en .
+
+wd:Q508291 rdfs:label ""simplicity""@en .
+
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+wd:Q9143 rdfs:label ""programming language""@en .
+
+wd:Q10374615 rdfs:label ""subtropics""@en .
+
+wd:Q186198 rdfs:label ""Eastern Hemisphere""@en .
+
+wd:Q2102 rdfs:label ""snake""@en .
+
+wd:Q211496 rdfs:label ""high-level programming language""@en .
+
+wd:Q34740 rdfs:label ""genus""@en .
+
+wd:Q399984 rdfs:label ""hemisphere of the Earth""@en .
+
+wd:Q42530 rdfs:label ""tropics""@en .
+
+wd:Q6887 rdfs:label ""1803""@en .
+
+wd:Q79872 rdfs:label ""object-oriented programming""@en .
+
+",Which predicates occur in direct relations involving Python (programming language)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q28865> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Python""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
+Python_01_03,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1199356 rdfs:label ""standard library""@en .
+
+wd:Q1268978 rdfs:label ""dynamic typing""@en .
+
+wd:Q128751 rdfs:label ""source code""@en .
+
+wd:Q1820650 rdfs:label ""readability""@en .
+
+wd:Q188267 rdfs:label ""programming paradigm""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:be wd:Q34740 ;
+    kg:be_native_to wd:Q10374615,
+        wd:Q186198,
+        wd:Q399984,
+        wd:Q42530 ;
+    kg:constrict wd:Q2102 ;
+    kg:constrict_in wd:Q184018 ;
+    kg:propose_for wd:Q3437312 ;
+    kg:propose_in wd:Q6887 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:be wd:Q211496 ;
+    kg:program_on wd:Q79872 .
+
+wd:Q322202 rdfs:label ""garbage collection""@en .
+
+wd:Q35409 rdfs:label ""family""@en .
+
+wd:Q508291 rdfs:label ""simplicity""@en .
+
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+wd:Q9143 rdfs:label ""programming language""@en .
+
+wd:Q10374615 rdfs:label ""subtropics""@en .
+
+wd:Q186198 rdfs:label ""Eastern Hemisphere""@en .
+
+wd:Q2102 rdfs:label ""snake""@en .
+
+wd:Q211496 rdfs:label ""high-level programming language""@en .
+
+wd:Q34740 rdfs:label ""genus""@en .
+
+wd:Q399984 rdfs:label ""hemisphere of the Earth""@en .
+
+wd:Q42530 rdfs:label ""tropics""@en .
+
+wd:Q6887 rdfs:label ""1803""@en .
+
+wd:Q79872 rdfs:label ""object-oriented programming""@en .
+
+",Is the Wikidata identifier Q28865 of Python (programming language) present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q28865> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q28865>""]"
+Python_02_01,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1199356 rdfs:label ""standard library""@en .
+
+wd:Q1268978 rdfs:label ""dynamic typing""@en .
+
+wd:Q128751 rdfs:label ""source code""@en .
+
+wd:Q1820650 rdfs:label ""readability""@en .
+
+wd:Q188267 rdfs:label ""programming paradigm""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:be wd:Q34740 ;
+    kg:be_native_to wd:Q10374615,
+        wd:Q186198,
+        wd:Q399984,
+        wd:Q42530 ;
+    kg:constrict wd:Q2102 ;
+    kg:constrict_in wd:Q184018 ;
+    kg:propose_for wd:Q3437312 ;
+    kg:propose_in wd:Q6887 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:be wd:Q211496 ;
+    kg:program_on wd:Q79872 .
+
+wd:Q322202 rdfs:label ""garbage collection""@en .
+
+wd:Q35409 rdfs:label ""family""@en .
+
+wd:Q508291 rdfs:label ""simplicity""@en .
+
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+wd:Q9143 rdfs:label ""programming language""@en .
+
+wd:Q10374615 rdfs:label ""subtropics""@en .
+
+wd:Q186198 rdfs:label ""Eastern Hemisphere""@en .
+
+wd:Q2102 rdfs:label ""snake""@en .
+
+wd:Q211496 rdfs:label ""high-level programming language""@en .
+
+wd:Q34740 rdfs:label ""genus""@en .
+
+wd:Q399984 rdfs:label ""hemisphere of the Earth""@en .
+
+wd:Q42530 rdfs:label ""tropics""@en .
+
+wd:Q6887 rdfs:label ""1803""@en .
+
+wd:Q79872 rdfs:label ""object-oriented programming""@en .
+
+",Which entities are directly linked to Python (genus)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q271218> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Python""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]"
+Python_02_02,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1199356 rdfs:label ""standard library""@en .
+
+wd:Q1268978 rdfs:label ""dynamic typing""@en .
+
+wd:Q128751 rdfs:label ""source code""@en .
+
+wd:Q1820650 rdfs:label ""readability""@en .
+
+wd:Q188267 rdfs:label ""programming paradigm""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:be wd:Q34740 ;
+    kg:be_native_to wd:Q10374615,
+        wd:Q186198,
+        wd:Q399984,
+        wd:Q42530 ;
+    kg:constrict wd:Q2102 ;
+    kg:constrict_in wd:Q184018 ;
+    kg:propose_for wd:Q3437312 ;
+    kg:propose_in wd:Q6887 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:be wd:Q211496 ;
+    kg:program_on wd:Q79872 .
+
+wd:Q322202 rdfs:label ""garbage collection""@en .
+
+wd:Q35409 rdfs:label ""family""@en .
+
+wd:Q508291 rdfs:label ""simplicity""@en .
+
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+wd:Q9143 rdfs:label ""programming language""@en .
+
+wd:Q10374615 rdfs:label ""subtropics""@en .
+
+wd:Q186198 rdfs:label ""Eastern Hemisphere""@en .
+
+wd:Q2102 rdfs:label ""snake""@en .
+
+wd:Q211496 rdfs:label ""high-level programming language""@en .
+
+wd:Q34740 rdfs:label ""genus""@en .
+
+wd:Q399984 rdfs:label ""hemisphere of the Earth""@en .
+
+wd:Q42530 rdfs:label ""tropics""@en .
+
+wd:Q6887 rdfs:label ""1803""@en .
+
+wd:Q79872 rdfs:label ""object-oriented programming""@en .
+
+",Which predicates occur in direct relations involving Python (genus)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q271218> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Python""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
+Python_02_03,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1199356 rdfs:label ""standard library""@en .
+
+wd:Q1268978 rdfs:label ""dynamic typing""@en .
+
+wd:Q128751 rdfs:label ""source code""@en .
+
+wd:Q1820650 rdfs:label ""readability""@en .
+
+wd:Q188267 rdfs:label ""programming paradigm""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:be wd:Q34740 ;
+    kg:be_native_to wd:Q10374615,
+        wd:Q186198,
+        wd:Q399984,
+        wd:Q42530 ;
+    kg:constrict wd:Q2102 ;
+    kg:constrict_in wd:Q184018 ;
+    kg:propose_for wd:Q3437312 ;
+    kg:propose_in wd:Q6887 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:be wd:Q211496 ;
+    kg:program_on wd:Q79872 .
+
+wd:Q322202 rdfs:label ""garbage collection""@en .
+
+wd:Q35409 rdfs:label ""family""@en .
+
+wd:Q508291 rdfs:label ""simplicity""@en .
+
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+wd:Q9143 rdfs:label ""programming language""@en .
+
+wd:Q10374615 rdfs:label ""subtropics""@en .
+
+wd:Q186198 rdfs:label ""Eastern Hemisphere""@en .
+
+wd:Q2102 rdfs:label ""snake""@en .
+
+wd:Q211496 rdfs:label ""high-level programming language""@en .
+
+wd:Q34740 rdfs:label ""genus""@en .
+
+wd:Q399984 rdfs:label ""hemisphere of the Earth""@en .
+
+wd:Q42530 rdfs:label ""tropics""@en .
+
+wd:Q6887 rdfs:label ""1803""@en .
+
+wd:Q79872 rdfs:label ""object-oriented programming""@en .
+
+",Is the Wikidata identifier Q271218 of Python (genus) present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q271218> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q271218>""]"
+River_Stream_01_01,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1429491 rdfs:label ""stream bed""@en .
+
+wd:Q35509 rdfs:label ""cave""@en .
+
+wd:Q4022 rdfs:label ""river""@en ;
+    kg:be wd:Q47521 ;
+    kg:be_of wd:Q283 ;
+    kg:flow_on wd:Q11081619 ;
+    kg:flow_towards wd:Q23397,
+        wd:Q9430 ;
+    kg:inside wd:Q15324 ;
+    kg:run wd:Q12142910,
+        wd:Q1513116 .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1210950 rdfs:label ""channel""@en .
+
+wd:Q1513116 rdfs:label ""dryness""@en .
+
+wd:Q23397 rdfs:label ""lake""@en .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q2897058 rdfs:label ""bank""@en .
+
+wd:Q355304 rdfs:label ""watercourse""@en .
+
+wd:Q47521 rdfs:label ""stream""@en ;
+    kg:be wd:Q15324,
+        wd:Q1704572,
+        wd:Q355304 ;
+    kg:be_of wd:Q752112 ;
+    kg:flow_of wd:Q1210950 ;
+    kg:flow_within wd:Q2897058 .
+
+wd:Q752112 rdfs:label ""surface water""@en .
+
+wd:Q9430 rdfs:label ""ocean""@en .
+
+",Which entities are directly linked to river?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q4022> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""river""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en"", ""<http://www.wikidata.org/entity/Q12142910>"", ""<http://www.wikidata.org/entity/Q15324>""]"
+River_Stream_01_02,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1429491 rdfs:label ""stream bed""@en .
+
+wd:Q35509 rdfs:label ""cave""@en .
+
+wd:Q4022 rdfs:label ""river""@en ;
+    kg:be wd:Q47521 ;
+    kg:be_of wd:Q283 ;
+    kg:flow_on wd:Q11081619 ;
+    kg:flow_towards wd:Q23397,
+        wd:Q9430 ;
+    kg:inside wd:Q15324 ;
+    kg:run wd:Q12142910,
+        wd:Q1513116 .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1210950 rdfs:label ""channel""@en .
+
+wd:Q1513116 rdfs:label ""dryness""@en .
+
+wd:Q23397 rdfs:label ""lake""@en .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q2897058 rdfs:label ""bank""@en .
+
+wd:Q355304 rdfs:label ""watercourse""@en .
+
+wd:Q47521 rdfs:label ""stream""@en ;
+    kg:be wd:Q15324,
+        wd:Q1704572,
+        wd:Q355304 ;
+    kg:be_of wd:Q752112 ;
+    kg:flow_of wd:Q1210950 ;
+    kg:flow_within wd:Q2897058 .
+
+wd:Q752112 rdfs:label ""surface water""@en .
+
+wd:Q9430 rdfs:label ""ocean""@en .
+
+",Which predicates occur in direct relations involving river?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q4022> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""river""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""flow_on\"""", ""\""flow_towards\"""", ""\""inside\"""", ""\""label\"""", ""\""run\""""]"
+River_Stream_01_03,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1429491 rdfs:label ""stream bed""@en .
+
+wd:Q35509 rdfs:label ""cave""@en .
+
+wd:Q4022 rdfs:label ""river""@en ;
+    kg:be wd:Q47521 ;
+    kg:be_of wd:Q283 ;
+    kg:flow_on wd:Q11081619 ;
+    kg:flow_towards wd:Q23397,
+        wd:Q9430 ;
+    kg:inside wd:Q15324 ;
+    kg:run wd:Q12142910,
+        wd:Q1513116 .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1210950 rdfs:label ""channel""@en .
+
+wd:Q1513116 rdfs:label ""dryness""@en .
+
+wd:Q23397 rdfs:label ""lake""@en .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q2897058 rdfs:label ""bank""@en .
+
+wd:Q355304 rdfs:label ""watercourse""@en .
+
+wd:Q47521 rdfs:label ""stream""@en ;
+    kg:be wd:Q15324,
+        wd:Q1704572,
+        wd:Q355304 ;
+    kg:be_of wd:Q752112 ;
+    kg:flow_of wd:Q1210950 ;
+    kg:flow_within wd:Q2897058 .
+
+wd:Q752112 rdfs:label ""surface water""@en .
+
+wd:Q9430 rdfs:label ""ocean""@en .
+
+",Is the Wikidata identifier Q4022 of river present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q4022> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q4022>""]"
+River_Stream_02_01,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1429491 rdfs:label ""stream bed""@en .
+
+wd:Q35509 rdfs:label ""cave""@en .
+
+wd:Q4022 rdfs:label ""river""@en ;
+    kg:be wd:Q47521 ;
+    kg:be_of wd:Q283 ;
+    kg:flow_on wd:Q11081619 ;
+    kg:flow_towards wd:Q23397,
+        wd:Q9430 ;
+    kg:inside wd:Q15324 ;
+    kg:run wd:Q12142910,
+        wd:Q1513116 .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1210950 rdfs:label ""channel""@en .
+
+wd:Q1513116 rdfs:label ""dryness""@en .
+
+wd:Q23397 rdfs:label ""lake""@en .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q2897058 rdfs:label ""bank""@en .
+
+wd:Q355304 rdfs:label ""watercourse""@en .
+
+wd:Q47521 rdfs:label ""stream""@en ;
+    kg:be wd:Q15324,
+        wd:Q1704572,
+        wd:Q355304 ;
+    kg:be_of wd:Q752112 ;
+    kg:flow_of wd:Q1210950 ;
+    kg:flow_within wd:Q2897058 .
+
+wd:Q752112 rdfs:label ""surface water""@en .
+
+wd:Q9430 rdfs:label ""ocean""@en .
+
+",Which entities are directly linked to stream?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q47521> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""stream""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en"", ""<http://www.wikidata.org/entity/Q15324>"", ""<http://www.wikidata.org/entity/Q1704572>""]"
+River_Stream_02_02,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1429491 rdfs:label ""stream bed""@en .
+
+wd:Q35509 rdfs:label ""cave""@en .
+
+wd:Q4022 rdfs:label ""river""@en ;
+    kg:be wd:Q47521 ;
+    kg:be_of wd:Q283 ;
+    kg:flow_on wd:Q11081619 ;
+    kg:flow_towards wd:Q23397,
+        wd:Q9430 ;
+    kg:inside wd:Q15324 ;
+    kg:run wd:Q12142910,
+        wd:Q1513116 .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1210950 rdfs:label ""channel""@en .
+
+wd:Q1513116 rdfs:label ""dryness""@en .
+
+wd:Q23397 rdfs:label ""lake""@en .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q2897058 rdfs:label ""bank""@en .
+
+wd:Q355304 rdfs:label ""watercourse""@en .
+
+wd:Q47521 rdfs:label ""stream""@en ;
+    kg:be wd:Q15324,
+        wd:Q1704572,
+        wd:Q355304 ;
+    kg:be_of wd:Q752112 ;
+    kg:flow_of wd:Q1210950 ;
+    kg:flow_within wd:Q2897058 .
+
+wd:Q752112 rdfs:label ""surface water""@en .
+
+wd:Q9430 rdfs:label ""ocean""@en .
+
+",Which predicates occur in direct relations involving stream?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q47521> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""stream""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""flow_of\"""", ""\""flow_within\"""", ""\""label\""""]"
+River_Stream_02_03,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q1429491 rdfs:label ""stream bed""@en .
+
+wd:Q35509 rdfs:label ""cave""@en .
+
+wd:Q4022 rdfs:label ""river""@en ;
+    kg:be wd:Q47521 ;
+    kg:be_of wd:Q283 ;
+    kg:flow_on wd:Q11081619 ;
+    kg:flow_towards wd:Q23397,
+        wd:Q9430 ;
+    kg:inside wd:Q15324 ;
+    kg:run wd:Q12142910,
+        wd:Q1513116 .
+
+wd:Q11081619 rdfs:label ""land""@en .
+
+wd:Q1210950 rdfs:label ""channel""@en .
+
+wd:Q1513116 rdfs:label ""dryness""@en .
+
+wd:Q23397 rdfs:label ""lake""@en .
+
+wd:Q283 rdfs:label ""water""@en .
+
+wd:Q2897058 rdfs:label ""bank""@en .
+
+wd:Q355304 rdfs:label ""watercourse""@en .
+
+wd:Q47521 rdfs:label ""stream""@en ;
+    kg:be wd:Q15324,
+        wd:Q1704572,
+        wd:Q355304 ;
+    kg:be_of wd:Q752112 ;
+    kg:flow_of wd:Q1210950 ;
+    kg:flow_within wd:Q2897058 .
+
+wd:Q752112 rdfs:label ""surface water""@en .
+
+wd:Q9430 rdfs:label ""ocean""@en .
+
+",Is the Wikidata identifier Q47521 of stream present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q47521> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q47521>""]"
+Saturn_01_01,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11398090 rdfs:label ""creation""@en .
+
+wd:Q11451 rdfs:label ""agriculture""@en .
+
+wd:Q11471 rdfs:label ""time""@en .
+
+wd:Q121750 rdfs:label ""gas giant""@en .
+
+wd:Q134388 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q95074 ;
+    kg:be_in wd:Q933726 ;
+    kg:describe wd:Q1002697,
+        wd:Q24238946 .
+
+wd:Q1747689 rdfs:label ""Ancient Rome""@en .
+
+wd:Q178885 rdfs:label ""deity""@en .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q202785,
+        wd:Q7533215 ;
+    kg:be_in wd:Q544 .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q200535 rdfs:label ""wealth""@en .
+
+wd:Q2144402 rdfs:label ""renovation""@en .
+
+wd:Q336019 rdfs:label ""abundance""@en .
+
+wd:Q56277842 rdfs:label ""Dissolution""@en .
+
+wd:Q9134 rdfs:label ""mythology""@en .
+
+wd:Q9174 rdfs:label ""religion""@en .
+
+wd:Q544 rdfs:label ""Solar System""@en .
+
+wd:Q7533215 rdfs:label ""Sixth planet""@en .
+
+wd:Q933726 rdfs:label ""Roman""@en .
+
+wd:Q95074 rdfs:label ""character""@en .
+
+",Which entities are directly linked to Saturn (mythology)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q134388> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
+Saturn_01_02,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11398090 rdfs:label ""creation""@en .
+
+wd:Q11451 rdfs:label ""agriculture""@en .
+
+wd:Q11471 rdfs:label ""time""@en .
+
+wd:Q121750 rdfs:label ""gas giant""@en .
+
+wd:Q134388 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q95074 ;
+    kg:be_in wd:Q933726 ;
+    kg:describe wd:Q1002697,
+        wd:Q24238946 .
+
+wd:Q1747689 rdfs:label ""Ancient Rome""@en .
+
+wd:Q178885 rdfs:label ""deity""@en .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q202785,
+        wd:Q7533215 ;
+    kg:be_in wd:Q544 .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q200535 rdfs:label ""wealth""@en .
+
+wd:Q2144402 rdfs:label ""renovation""@en .
+
+wd:Q336019 rdfs:label ""abundance""@en .
+
+wd:Q56277842 rdfs:label ""Dissolution""@en .
+
+wd:Q9134 rdfs:label ""mythology""@en .
+
+wd:Q9174 rdfs:label ""religion""@en .
+
+wd:Q544 rdfs:label ""Solar System""@en .
+
+wd:Q7533215 rdfs:label ""Sixth planet""@en .
+
+wd:Q933726 rdfs:label ""Roman""@en .
+
+wd:Q95074 rdfs:label ""character""@en .
+
+",Which predicates occur in direct relations involving Saturn (mythology)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q134388> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""describe\"""", ""\""label\""""]"
+Saturn_01_03,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11398090 rdfs:label ""creation""@en .
+
+wd:Q11451 rdfs:label ""agriculture""@en .
+
+wd:Q11471 rdfs:label ""time""@en .
+
+wd:Q121750 rdfs:label ""gas giant""@en .
+
+wd:Q134388 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q95074 ;
+    kg:be_in wd:Q933726 ;
+    kg:describe wd:Q1002697,
+        wd:Q24238946 .
+
+wd:Q1747689 rdfs:label ""Ancient Rome""@en .
+
+wd:Q178885 rdfs:label ""deity""@en .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q202785,
+        wd:Q7533215 ;
+    kg:be_in wd:Q544 .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q200535 rdfs:label ""wealth""@en .
+
+wd:Q2144402 rdfs:label ""renovation""@en .
+
+wd:Q336019 rdfs:label ""abundance""@en .
+
+wd:Q56277842 rdfs:label ""Dissolution""@en .
+
+wd:Q9134 rdfs:label ""mythology""@en .
+
+wd:Q9174 rdfs:label ""religion""@en .
+
+wd:Q544 rdfs:label ""Solar System""@en .
+
+wd:Q7533215 rdfs:label ""Sixth planet""@en .
+
+wd:Q933726 rdfs:label ""Roman""@en .
+
+wd:Q95074 rdfs:label ""character""@en .
+
+",Is the Wikidata identifier Q134388 of Saturn (mythology) present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q134388> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q134388>""]"
+Saturn_02_01,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11398090 rdfs:label ""creation""@en .
+
+wd:Q11451 rdfs:label ""agriculture""@en .
+
+wd:Q11471 rdfs:label ""time""@en .
+
+wd:Q121750 rdfs:label ""gas giant""@en .
+
+wd:Q134388 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q95074 ;
+    kg:be_in wd:Q933726 ;
+    kg:describe wd:Q1002697,
+        wd:Q24238946 .
+
+wd:Q1747689 rdfs:label ""Ancient Rome""@en .
+
+wd:Q178885 rdfs:label ""deity""@en .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q202785,
+        wd:Q7533215 ;
+    kg:be_in wd:Q544 .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q200535 rdfs:label ""wealth""@en .
+
+wd:Q2144402 rdfs:label ""renovation""@en .
+
+wd:Q336019 rdfs:label ""abundance""@en .
+
+wd:Q56277842 rdfs:label ""Dissolution""@en .
+
+wd:Q9134 rdfs:label ""mythology""@en .
+
+wd:Q9174 rdfs:label ""religion""@en .
+
+wd:Q544 rdfs:label ""Solar System""@en .
+
+wd:Q7533215 rdfs:label ""Sixth planet""@en .
+
+wd:Q933726 rdfs:label ""Roman""@en .
+
+wd:Q95074 rdfs:label ""character""@en .
+
+",Which entities are directly linked to Saturn (http://www.wikidata.org/entity/Q193)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q193> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
+Saturn_02_02,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11398090 rdfs:label ""creation""@en .
+
+wd:Q11451 rdfs:label ""agriculture""@en .
+
+wd:Q11471 rdfs:label ""time""@en .
+
+wd:Q121750 rdfs:label ""gas giant""@en .
+
+wd:Q134388 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q95074 ;
+    kg:be_in wd:Q933726 ;
+    kg:describe wd:Q1002697,
+        wd:Q24238946 .
+
+wd:Q1747689 rdfs:label ""Ancient Rome""@en .
+
+wd:Q178885 rdfs:label ""deity""@en .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q202785,
+        wd:Q7533215 ;
+    kg:be_in wd:Q544 .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q200535 rdfs:label ""wealth""@en .
+
+wd:Q2144402 rdfs:label ""renovation""@en .
+
+wd:Q336019 rdfs:label ""abundance""@en .
+
+wd:Q56277842 rdfs:label ""Dissolution""@en .
+
+wd:Q9134 rdfs:label ""mythology""@en .
+
+wd:Q9174 rdfs:label ""religion""@en .
+
+wd:Q544 rdfs:label ""Solar System""@en .
+
+wd:Q7533215 rdfs:label ""Sixth planet""@en .
+
+wd:Q933726 rdfs:label ""Roman""@en .
+
+wd:Q95074 rdfs:label ""character""@en .
+
+",Which predicates occur in direct relations involving Saturn (http://www.wikidata.org/entity/Q193)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q193> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""describe\"""", ""\""label\""""]"
+Saturn_02_03,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q11398090 rdfs:label ""creation""@en .
+
+wd:Q11451 rdfs:label ""agriculture""@en .
+
+wd:Q11471 rdfs:label ""time""@en .
+
+wd:Q121750 rdfs:label ""gas giant""@en .
+
+wd:Q134388 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q95074 ;
+    kg:be_in wd:Q933726 ;
+    kg:describe wd:Q1002697,
+        wd:Q24238946 .
+
+wd:Q1747689 rdfs:label ""Ancient Rome""@en .
+
+wd:Q178885 rdfs:label ""deity""@en .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:be wd:Q202785,
+        wd:Q7533215 ;
+    kg:be_in wd:Q544 .
+
+wd:Q2 rdfs:label ""Earth""@en .
+
+wd:Q200535 rdfs:label ""wealth""@en .
+
+wd:Q2144402 rdfs:label ""renovation""@en .
+
+wd:Q336019 rdfs:label ""abundance""@en .
+
+wd:Q56277842 rdfs:label ""Dissolution""@en .
+
+wd:Q9134 rdfs:label ""mythology""@en .
+
+wd:Q9174 rdfs:label ""religion""@en .
+
+wd:Q544 rdfs:label ""Solar System""@en .
+
+wd:Q7533215 rdfs:label ""Sixth planet""@en .
+
+wd:Q933726 rdfs:label ""Roman""@en .
+
+wd:Q95074 rdfs:label ""character""@en .
+
+",Is the Wikidata identifier Q193 of Saturn (http://www.wikidata.org/entity/Q193) present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q193> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q193>""]"
+Seal_01_01,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q17023689 rdfs:label ""Global Online""@en .
+
+wd:Q177220 rdfs:label ""singer""@en .
+
+wd:Q218091 rdfs:label ""Seal""@en ;
+    kg:be wd:Q134556,
+        wd:Q2596417,
+        wd:Q40292,
+        wd:Q753110 ;
+    kg:be_of wd:Q618779 .
+
+wd:Q223313 rdfs:label ""BRIT Awards""@en .
+
+wd:Q41254 rdfs:label ""Grammy Awards""@en .
+
+wd:Q4568822 rdfs:label ""Marine""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q7432 rdfs:label ""species""@en .
+
+wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
+    kg:be wd:Q8513 ;
+    kg:be_about wd:Q1230015 ;
+    kg:provide wd:Q152 ;
+    kg:provide_on wd:Q8269924 .
+
+wd:Q1230015 rdfs:label ""marine life""@en .
+
+wd:Q618779 rdfs:label ""award""@en .
+
+wd:Q753110 rdfs:label ""songwriter""@en .
+
+wd:Q8269924 rdfs:label ""taxonomy""@en .
+
+wd:Q8513 rdfs:label ""database""@en .
+
+",Which entities are directly linked to Seal?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q218091> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Seal""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""award\""@en"", ""\""songwriter\""@en"", ""<http://www.wikidata.org/entity/Q134556>"", ""<http://www.wikidata.org/entity/Q2596417>"", ""<http://www.wikidata.org/entity/Q40292>""]"
+Seal_01_02,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q17023689 rdfs:label ""Global Online""@en .
+
+wd:Q177220 rdfs:label ""singer""@en .
+
+wd:Q218091 rdfs:label ""Seal""@en ;
+    kg:be wd:Q134556,
+        wd:Q2596417,
+        wd:Q40292,
+        wd:Q753110 ;
+    kg:be_of wd:Q618779 .
+
+wd:Q223313 rdfs:label ""BRIT Awards""@en .
+
+wd:Q41254 rdfs:label ""Grammy Awards""@en .
+
+wd:Q4568822 rdfs:label ""Marine""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q7432 rdfs:label ""species""@en .
+
+wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
+    kg:be wd:Q8513 ;
+    kg:be_about wd:Q1230015 ;
+    kg:provide wd:Q152 ;
+    kg:provide_on wd:Q8269924 .
+
+wd:Q1230015 rdfs:label ""marine life""@en .
+
+wd:Q618779 rdfs:label ""award""@en .
+
+wd:Q753110 rdfs:label ""songwriter""@en .
+
+wd:Q8269924 rdfs:label ""taxonomy""@en .
+
+wd:Q8513 rdfs:label ""database""@en .
+
+",Which predicates occur in direct relations involving Seal?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q218091> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""Seal""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""label\""""]"
+Seal_01_03,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q17023689 rdfs:label ""Global Online""@en .
+
+wd:Q177220 rdfs:label ""singer""@en .
+
+wd:Q218091 rdfs:label ""Seal""@en ;
+    kg:be wd:Q134556,
+        wd:Q2596417,
+        wd:Q40292,
+        wd:Q753110 ;
+    kg:be_of wd:Q618779 .
+
+wd:Q223313 rdfs:label ""BRIT Awards""@en .
+
+wd:Q41254 rdfs:label ""Grammy Awards""@en .
+
+wd:Q4568822 rdfs:label ""Marine""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q7432 rdfs:label ""species""@en .
+
+wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
+    kg:be wd:Q8513 ;
+    kg:be_about wd:Q1230015 ;
+    kg:provide wd:Q152 ;
+    kg:provide_on wd:Q8269924 .
+
+wd:Q1230015 rdfs:label ""marine life""@en .
+
+wd:Q618779 rdfs:label ""award""@en .
+
+wd:Q753110 rdfs:label ""songwriter""@en .
+
+wd:Q8269924 rdfs:label ""taxonomy""@en .
+
+wd:Q8513 rdfs:label ""database""@en .
+
+",Is the Wikidata identifier Q218091 of Seal present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q218091> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q218091>""]"
+Seal_02_01,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q17023689 rdfs:label ""Global Online""@en .
+
+wd:Q177220 rdfs:label ""singer""@en .
+
+wd:Q218091 rdfs:label ""Seal""@en ;
+    kg:be wd:Q134556,
+        wd:Q2596417,
+        wd:Q40292,
+        wd:Q753110 ;
+    kg:be_of wd:Q618779 .
+
+wd:Q223313 rdfs:label ""BRIT Awards""@en .
+
+wd:Q41254 rdfs:label ""Grammy Awards""@en .
+
+wd:Q4568822 rdfs:label ""Marine""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q7432 rdfs:label ""species""@en .
+
+wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
+    kg:be wd:Q8513 ;
+    kg:be_about wd:Q1230015 ;
+    kg:provide wd:Q152 ;
+    kg:provide_on wd:Q8269924 .
+
+wd:Q1230015 rdfs:label ""marine life""@en .
+
+wd:Q618779 rdfs:label ""award""@en .
+
+wd:Q753110 rdfs:label ""songwriter""@en .
+
+wd:Q8269924 rdfs:label ""taxonomy""@en .
+
+wd:Q8513 rdfs:label ""database""@en .
+
+",Which entities are directly linked to SeaLifeBase?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?neighbor . }
+  UNION
+  { ?neighbor ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q7439813> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""SeaLifeBase""))
+  })
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+  OPTIONAL {
+    ?neighbor rdfs:label ?neighborLabel .
+    FILTER(isLiteral(?neighborLabel) && STR(?neighborLabel) != """")
+  }
+  FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en"", ""<http://www.wikidata.org/entity/Q152>""]"
+Seal_02_02,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q17023689 rdfs:label ""Global Online""@en .
+
+wd:Q177220 rdfs:label ""singer""@en .
+
+wd:Q218091 rdfs:label ""Seal""@en ;
+    kg:be wd:Q134556,
+        wd:Q2596417,
+        wd:Q40292,
+        wd:Q753110 ;
+    kg:be_of wd:Q618779 .
+
+wd:Q223313 rdfs:label ""BRIT Awards""@en .
+
+wd:Q41254 rdfs:label ""Grammy Awards""@en .
+
+wd:Q4568822 rdfs:label ""Marine""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q7432 rdfs:label ""species""@en .
+
+wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
+    kg:be wd:Q8513 ;
+    kg:be_about wd:Q1230015 ;
+    kg:provide wd:Q152 ;
+    kg:provide_on wd:Q8269924 .
+
+wd:Q1230015 rdfs:label ""marine life""@en .
+
+wd:Q618779 rdfs:label ""award""@en .
+
+wd:Q753110 rdfs:label ""songwriter""@en .
+
+wd:Q8269924 rdfs:label ""taxonomy""@en .
+
+wd:Q8513 rdfs:label ""database""@en .
+
+",Which predicates occur in direct relations involving SeaLifeBase?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE {
+  { ?subject ?predicate ?object . }
+  UNION
+  { ?other ?predicate ?subject . }
+  FILTER(?subject = <http://www.wikidata.org/entity/Q7439813> || EXISTS {
+    ?subject rdfs:label ?focusLabel .
+    FILTER(LCASE(STR(?focusLabel)) = LCASE(""SeaLifeBase""))
+  })
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_about\"""", ""\""label\"""", ""\""provide\"""", ""\""provide_on\""""]"
+Seal_02_03,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q17023689 rdfs:label ""Global Online""@en .
+
+wd:Q177220 rdfs:label ""singer""@en .
+
+wd:Q218091 rdfs:label ""Seal""@en ;
+    kg:be wd:Q134556,
+        wd:Q2596417,
+        wd:Q40292,
+        wd:Q753110 ;
+    kg:be_of wd:Q618779 .
+
+wd:Q223313 rdfs:label ""BRIT Awards""@en .
+
+wd:Q41254 rdfs:label ""Grammy Awards""@en .
+
+wd:Q4568822 rdfs:label ""Marine""@en .
+
+wd:Q7150 rdfs:label ""ecology""@en .
+
+wd:Q7432 rdfs:label ""species""@en .
+
+wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
+    kg:be wd:Q8513 ;
+    kg:be_about wd:Q1230015 ;
+    kg:provide wd:Q152 ;
+    kg:provide_on wd:Q8269924 .
+
+wd:Q1230015 rdfs:label ""marine life""@en .
+
+wd:Q618779 rdfs:label ""award""@en .
+
+wd:Q753110 rdfs:label ""songwriter""@en .
+
+wd:Q8269924 rdfs:label ""taxonomy""@en .
+
+wd:Q8513 rdfs:label ""database""@en .
+
+",Is the Wikidata identifier Q7439813 of SeaLifeBase present in the graph?,"SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q7439813> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object . }
+    UNION
+    { ?subject ?predicate ?answer . }
+  }
+}
+ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q7439813>""]"

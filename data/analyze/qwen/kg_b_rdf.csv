@@ -1,0 +1,275 @@
+identifier,rdf,creation_duration_seconds
+Amazon,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q3884 rdfs:label ""Amazon""@en,
+        ""Amazon.com, Inc.""@en ;
+    kg:engaged_in kg:artificial_intelligence,
+        kg:cloud_computing,
+        kg:digital_streaming,
+        kg:e_commerce,
+        kg:entertainment,
+        kg:online_advertising .
+
+wd:Q40040 rdfs:label ""Amazonas""@en,
+        ""Amazonas (state)""@en ;
+    kg:area 1570745.7 ;
+    kg:largest_by_area ""true""@en ;
+    kg:located_in kg:North_Region .",194.058428
+Forest_Woodland,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:forest_vorst rdfs:label ""Forest/Vorst""@en ;
+    kg:bordered_by kg:anderlecht,
+        kg:drogenbos,
+        kg:ixelles,
+        kg:saint_gilles,
+        kg:uccle ;
+    kg:part_of kg:brussels_capital_region .
+
+kg:woodland rdfs:label ""Woodland""@en ;
+    kg:distance_from 2.25 ;
+    kg:lies_east_of kg:ashburton ;
+    kg:located_in kg:teignbridge .
+
+kg:ashburton rdfs:label ""Ashburton""@en .
+
+kg:brussels_capital_region rdfs:label ""Brussels-Capital Region""@en .
+
+kg:teignbridge rdfs:label ""Teignbridge""@en .",158.727832
+House_Building,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kg:building rdfs:label ""building""@en ;
+    rdfs:subClassOf kg:enclosed_structure ;
+    kg:environmental_factors kg:ground_conditions,
+        kg:land_prices,
+        kg:weather_conditions ;
+    kg:has_property kg:aesthetic_reasons,
+        kg:complexity,
+        kg:environmental_factors,
+        kg:materials,
+        kg:prestige,
+        kg:purpose ;
+    kg:materials kg:building_materials ;
+    kg:purpose kg:specific_use .
+
+kg:edifice rdfs:label ""edifice""@en ;
+    rdfs:subClassOf kg:enclosed_structure .
+
+kg:aesthetic_reasons rdfs:label ""aesthetic reasons""@en .
+
+kg:air_conditioning rdfs:label ""air conditioning""@en .
+
+kg:building_materials rdfs:label ""building materials""@en .
+
+kg:complex_structure rdfs:label ""complex structure""@en .
+
+kg:electrical rdfs:label ""electrical""@en .
+
+kg:ground_conditions rdfs:label ""ground conditions""@en .
+
+kg:heating rdfs:label ""heating""@en .
+
+kg:house rdfs:label ""house""@en ;
+    rdfs:subClassOf kg:residential_building ;
+    kg:complexity kg:complex_structure,
+        kg:hut ;
+    kg:has_part kg:air_conditioning,
+        kg:electrical,
+        kg:heating,
+        kg:plumbing,
+        kg:ventilation .
+
+kg:hut rdfs:label ""hut""@en ;
+    rdfs:subClassOf kg:house .
+
+kg:land_prices rdfs:label ""land prices""@en .
+
+kg:plumbing rdfs:label ""plumbing""@en .
+
+kg:prestige rdfs:label ""prestige""@en .
+
+kg:residential_building rdfs:label ""residential building""@en .
+
+kg:specific_use rdfs:label ""specific use""@en .
+
+kg:ventilation rdfs:label ""ventilation""@en .
+
+kg:weather_conditions rdfs:label ""weather conditions""@en .
+
+kg:enclosed_structure rdfs:label ""enclosed structure""@en .",576.865817
+Lake_Pond,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kg:lake rdfs:label ""lake""@en ;
+    kg:has_ecological_criteria ""true""@en ;
+    kg:has_no_official_criteria ""true""@en ;
+    kg:is_a kg:body_of_water ;
+    kg:is_fixed ""true""@en ;
+    kg:is_large ""true""@en ;
+    kg:is_naturally_occurring ""true""@en ;
+    kg:is_on_earth_surface ""true""@en ;
+    kg:localized_in kg:basin .
+
+kg:pond rdfs:label ""pond""@en ;
+    kg:has_depth_criteria ""less than 5 metres""@en ;
+    kg:has_ecological_criteria ""true""@en ;
+    kg:has_no_official_criteria ""true""@en ;
+    kg:has_size_criteria ""less than 5 hectares""@en ;
+    kg:has_vegetation_criteria ""less than 30% covered by emergent vegetation""@en ;
+    kg:helps_distinguish_ecology ""true""@en ;
+    kg:is_a kg:body_of_water ;
+    kg:is_formed_by_pooling ""true""@en ;
+    kg:is_in_depression ""true""@en ;
+    kg:is_land_based ""true""@en ;
+    kg:is_naturally_or_artificially_formed ""true""@en ;
+    kg:is_small ""true""@en ;
+    kg:is_smaller_than_lake ""true""@en ;
+    kg:is_still ""true""@en .",156.655767
+Mercury,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:mercury_automobile_brand rdfs:label ""Mercury (automobile brand)""@en ;
+    kg:created_by kg:edsel_ford ;
+    kg:produced_by kg:ford_motor_company ;
+    kg:production_end_year ""2011""^^xsd:gYear ;
+    kg:production_start_year ""1939""^^xsd:gYear ;
+    kg:purpose ""bridge the gap between Ford and Lincoln model lines""@en .
+
+kg:mercury_commuune rdfs:label ""Mercury (commune)""@en ;
+    kg:part_of kg:albertville_urban_area .
+
+kg:mercury_roman_god rdfs:label ""Mercury (Roman god)""@en .
+
+kg:albertville_urban_area rdfs:label ""urban area of Albertville""@en ;
+    kg:located_in kg:savoie_departement .
+
+kg:auvergne_rhone_alpes_region rdfs:label ""Auvergne-Rhône-Alpes region""@en .
+
+kg:edsel_ford rdfs:label ""Edsel Ford""@en .
+
+kg:ford_motor_company rdfs:label ""Ford Motor Company""@en .
+
+kg:savoie_departement rdfs:label ""Savoie département""@en ;
+    kg:located_in kg:auvergne_rhone_alpes_region .",552.464064
+Mountain_Hill,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kg:mountain rdfs:label ""mountain""@en ;
+    kg:compared_to kg:hill ;
+    kg:description ""elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock""@en .
+
+kg:hill rdfs:label ""hill""@en ;
+    kg:common_surname_in ""England""@en,
+        ""Scotland""@en,
+        ""United States""@en ;
+    kg:is_a_surname ""true""@en ;
+    kg:rank_in_england ""36""@en ;
+    kg:rank_in_scotland ""18""@en ;
+    kg:rank_in_united_states ""37""@en .",146.597187
+River_Stream,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kg:stream rdfs:label ""stream""@en ;
+    kg:flows_within kg:channel ;
+    kg:is_a_type_of kg:watercourse ;
+    kg:is_continuous ""true""@en .
+
+kg:channel rdfs:label ""channel""@en ;
+    kg:may_be_seasonally_dry ""true""@en .
+
+kg:lake rdfs:label ""lake""@en .
+
+kg:ocean rdfs:label ""ocean""@en .
+
+kg:river rdfs:label ""river""@en ;
+    kg:flows_during ""certain seasons""@en ;
+    kg:flows_towards kg:lake,
+        kg:ocean,
+        kg:river ;
+    kg:is_a_type_of kg:watercourse ;
+    kg:may_run_dry ""true""@en .
+
+kg:watercourse rdfs:label ""watercourse""@en .",143.123986
+Saturn,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q193 rdfs:label ""Saturn""@en ;
+    kg:class ""gas giant""@en ;
+    kg:moon wd:Q15047,
+        wd:Q17751,
+        wd:Q17782,
+        wd:Q18178,
+        wd:Q18199,
+        wd:Q18211,
+        wd:Q18247,
+        wd:Q2565,
+        wd:Q70072805,
+        wd:Q70072813,
+        wd:Q70072816,
+        wd:Q70141842,
+        wd:Q70141925,
+        wd:Q70141960,
+        wd:Q714789 ;
+    kg:position ""sixth planet from the Sun""@en ;
+    kg:radius ""9 times that of Earth""@en .
+
+kg:roman_god_saturn rdfs:label ""Saturn""@en ;
+    kg:domain ""abundance""@en,
+        ""agriculture""@en,
+        ""dissolution""@en,
+        ""generation""@en,
+        ""liberation""@en,
+        ""periodic renewal""@en,
+        ""time""@en,
+        ""wealth""@en .",490.312275
+Seal,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q19938118 a kg:british_singer,
+        kg:record_producer,
+        kg:songwriter ;
+    rdfs:label ""Seal""@en,
+        ""Seal Henry Olusegun Olumide Adeola Samuel""@en ;
+    kg:recipient_of kg:brit_award,
+        kg:grammy_award,
+        kg:mtv_video_music_award ;
+    kg:sold 20000000 .
+
+kg:sea_life_base rdfs:label ""SeaLifeBase""@en ;
+    kg:aims_to_provide ""key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish""@en ;
+    kg:purpose ""global online database of information about marine life""@en .",330.917597
+Python,"@prefix kg: <https://example.org/wikidata-description/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:Q2169298 rdfs:label ""Reticulated python""@en ;
+    kg:is_a ""species of reptile""@en ;
+    kg:part_of wd:Q271218 .
+
+wd:Q28865 rdfs:label ""Python""@en ;
+    kg:emphasizes ""code readability""@en,
+        ""dynamic typing""@en,
+        ""ease-of-writing""@en,
+        ""object-oriented programming""@en,
+        ""simplicity""@en ;
+    kg:has ""extensive standard library""@en,
+        ""garbage collection""@en ;
+    kg:supports ""multiple programming paradigms""@en ;
+    kg:uses ""significant indentation""@en .
+
+wd:Q271218 rdfs:label ""Python""@en ;
+    kg:applies_to ""non-venomous flecked snakes""@en ;
+    kg:family ""Pythonidae""@en ;
+    kg:is_a ""genus of constricting snakes""@en ;
+    kg:native_to ""tropics and subtropics of the Eastern Hemisphere""@en ;
+    kg:proposed_by ""François Marie Daudin""@en ;
+    kg:proposed_in ""1803""@en .",231.697148
