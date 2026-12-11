@@ -7,6 +7,7 @@ Generate RDFs and compare **Llama** and **Qwen** across three pipelines:
 | --- | --- |
 | [`create.ipynb`](create.ipynb) | Generate RDFs and resume completed graphs. |
 | [`task_evaluate.ipynb`](task_evaluate.ipynb) | Evaluate RDFs and compare models by metric and query type. |
+| [`task_evaluate_qwen.ipynb`](task_evaluate_qwen.ipynb) | Evaluate only Qwen, with Portuguese charts and majority voting across pipelines. |
 
 ## Run
 

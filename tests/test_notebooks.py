@@ -350,5 +350,152 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(seconds[0]["difference"], .4)
 
 
+class QwenEvaluationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.main = evaluation_namespace()
+        cls.ns = definitions("task_evaluate_qwen.ipynb")
+
+    def test_qwen_only_configuration_and_single_chart_cells(self):
+        check_layout(self, "task_evaluate_qwen.ipynb")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = {"ANALYZE_CSV_DIR": str(root), "GOLD_VERDICT_CSV": str(root / "gold.csv"),
+                   "TEST_VERDICT_CSV": str(root / "gold.csv"),
+                   "LLAMA_KG_A_RDF_CSV": str(root / "must-not-be-used.csv")}
+            config = {}
+            notebook = nbformat.read(ROOT / "task_evaluate_qwen.ipynb", as_version=4)
+            with patch.dict(os.environ, env, clear=True), patch("dotenv.load_dotenv"), contextlib.redirect_stdout(io.StringIO()):
+                for index, cell in enumerate(notebook.cells):
+                    if cell.cell_type == "code":
+                        exec(compile(cell.source, f"task_evaluate_qwen.ipynb:cell{index}", "exec"), config)
+                    if "normalize_graph_key" in config:
+                        break
+            self.assertEqual(tuple(config["MODEL_FAMILIES"]), ("qwen",))
+            jobs = {f"qwen/{pipeline}" for pipeline in self.ns["PIPELINES"]}
+            for name, suffix in (("RDF_SOURCES", "rdf"), ("QUERY_OUTPUTS", "query"), ("EVALUATION_OUTPUTS", "evaluate")):
+                self.assertEqual(set(config[name]), jobs)
+                for key, path in config[name].items():
+                    self.assertEqual(path, root / "qwen" / f"{key.split('/')[1]}_{suffix}.csv")
+            outputs = [*config["QUERY_OUTPUTS"].values(), *config["EVALUATION_OUTPUTS"].values()]
+            self.assertEqual(len(set(outputs)), 6)
+        chart_cells = []
+        for cell in notebook.cells:
+            if cell.cell_type != "code":
+                continue
+            tree = ast.parse(cell.source)
+            functions = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)]
+            self.assertLessEqual(len(functions), 1)
+            if functions:
+                continue
+            plots = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                     and isinstance(node.func, ast.Name) and node.func.id.startswith("plot_")]
+            if plots:
+                self.assertEqual(len(plots), 1)
+                self.assertEqual(len(tree.body), 1)
+                self.assertIsInstance(tree.body[0], ast.Expr)
+                chart_cells.append(cell)
+        self.assertTrue(chart_cells)
+
+    def test_qwen_exports_and_full_graph_identifier_match_the_main_notebook(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            golden = synthetic_gold()
+            gold, source = root / "gold.csv", root / "rdf.csv"
+            write_csv(gold, golden)
+            rdf = golden[0]["rdf"].replace('"Target 1"@en', '"Different target"@en')
+            write_csv(source, [{"identifier": "Synthetic_alpha", "rdf": rdf, "creation_duration_seconds": "3"}])
+            protected = {path: path.read_bytes() for path in (gold, source)}
+            payload = {"score": 70., "normalized_score": .7,
+                       "dimension_scores": {field: .3 for field in self.ns["HEARTBEAT_DIMENSIONS"]}}
+            results = []
+            with patch("requests.post", return_value=Response(payload)) as post:
+                for name, namespace in (("main", self.main), ("qwen", self.ns)):
+                    metrics, query = root / f"{name}_evaluate.csv", root / f"{name}_query.csv"
+                    questions = namespace["load_reference_questions"](gold, "same-gold")
+                    namespace["evaluate_pipeline"]("qwen/kg_a", source, metrics, questions,
+                                                   "http://heartbeat.invalid", 1, query_output_path=query)
+                    exported = [{key: value for key, value in row.items() if key != "query_duration_seconds"}
+                                for row in csv_rows(query)]
+                    scores = {key: value for key, value in csv_rows(metrics)[0].items() if "query_duration_" not in key}
+                    results.append((exported, scores))
+                self.assertEqual(post.call_count, 2)
+            self.assertEqual(results[0], results[1])
+            self.assertEqual(float(results[1][1]["coverage"]), .5)
+            for path, before in protected.items():
+                self.assertEqual(path.read_bytes(), before)
+            for namespace in (self.main, self.ns):
+                question = namespace["question_from_row"](golden[2], "synthetic")
+                central = json.loads(golden[2]["result"])[0]
+                for turtle, expected in ((f'{central} <urn:description> "Only a literal property" .', [central]),
+                                         ('<urn:local> <urn:identifier> "Q2" .', [])):
+                    graph = namespace["Graph"]().parse(data=turtle, format="turtle")
+                    self.assertEqual(json.loads(namespace["execute_query"](graph, question)["actual_answer"]), expected)
+
+    def test_vote_criteria_use_twelve_query_type_metrics_and_five_dimensions_only(self):
+        methods = tuple(self.ns["PIPELINES"])
+        fields = ("accuracy", "precision", "recall", "macro_f1")
+        expected, by_type, intrinsic = {}, [], []
+        for kind_number, kind in enumerate(("entity", "predicate", "id")):
+            for method_number, method in enumerate(methods):
+                row = {"kg": method, "query_type": kind}
+                for metric_number, field in enumerate(fields):
+                    value = (kind_number * 12 + metric_number * 3 + method_number) / 40
+                    row[field] = value
+                    expected.setdefault((kind, field), {})[method] = value
+                by_type.append(row)
+        for method_number, method in enumerate(methods):
+            row = {"kg": method, "kgheartbeat_normalized_score": 99. - method_number}
+            for dimension_number, dimension in enumerate(self.ns["HEARTBEAT_DIMENSIONS"]):
+                field = "kgheartbeat_dimension_" + dimension
+                value = None if method == "kg_b" and dimension == "consistency" else (dimension_number + method_number) / 10
+                row[field] = value
+                expected.setdefault(("intrinsic", field), {})[method] = value
+            intrinsic.append(row)
+        analysis = {"names": list(methods), "by_type": by_type, "intrinsic": intrinsic,
+                    "full": [{"kg": method, **{field: 999. for field in fields}} for method in methods]}
+        criteria = self.ns["build_vote_criteria"](analysis)
+        self.assertEqual(len(criteria), 17)
+        self.assertEqual(Counter(row["category"] for row in criteria),
+                         {"entity": 4, "predicate": 4, "id": 4, "intrinsic": 5})
+        self.assertEqual({(row["category"], row["metric"]) for row in criteria}, set(expected))
+        for row in criteria:
+            self.assertEqual(row["values"], expected[row["category"], row["metric"]])
+            self.assertTrue(row["label"])
+
+    def test_majority_vote_distinguishes_plurality_ties_and_unavailable_metrics(self):
+        def criterion(values):
+            return {"category": "synthetic", "metric": "score", "label": "Crit\u00e9rio", "values": values}
+
+        def vote_for(method):
+            return criterion({key: float(key == method) for key in self.ns["PIPELINES"]})
+
+        criteria = [vote_for("kg_a"), vote_for("kg_a"), vote_for("kg_b"), vote_for("kg_c")]
+        plurality = self.ns["majority_vote"](criteria)
+        self.assertEqual(plurality["votes"], {"kg_a": 2, "kg_b": 1, "kg_c": 1})
+        self.assertEqual((plurality["leader"], plurality["valid_votes"], plurality["share"]), ("kg_a", 4, .5))
+        self.assertFalse(plurality["has_majority"])
+        majority = self.ns["majority_vote"](criteria + [vote_for("kg_a")])
+        self.assertTrue(majority["has_majority"])
+        self.assertEqual((majority["leader"], majority["share"]), ("kg_a", .6))
+        tied_ranking = self.ns["majority_vote"]([vote_for("kg_a"), vote_for("kg_b")])
+        self.assertIsNone(tied_ranking["leader"])
+        self.assertFalse(tied_ranking["has_majority"])
+        near_tie = criterion({"kg_a": 1., "kg_b": 1. + 5e-13, "kg_c": .2})
+        clear_vote = criterion({"kg_a": 1., "kg_b": 1. + 2e-12, "kg_c": .2})
+        invalid = [criterion({"kg_a": value, "kg_b": .8, "kg_c": .9})
+                   for value in (None, float("nan"), float("inf"))]
+        result = self.ns["majority_vote"]([near_tie, clear_vote, *invalid])
+        self.assertEqual(result["votes"], {"kg_a": 0, "kg_b": 1, "kg_c": 0})
+        self.assertEqual((result["valid_votes"], len(result["ties"]), len(result["unavailable"])), (1, 1, 3))
+        self.assertEqual(Counter(row["status"] for row in result["decisions"]),
+                         {"voto": 1, "empate": 1, "indispon\u00edvel": 3})
+        no_votes = self.ns["majority_vote"]([near_tie, *invalid])
+        self.assertEqual(no_votes["votes"], {"kg_a": 0, "kg_b": 0, "kg_c": 0})
+        self.assertEqual((no_votes["valid_votes"], no_votes["share"]), (0, 0.))
+        self.assertIsNone(no_votes["leader"])
+        self.assertFalse(no_votes["has_majority"])
+
+
 if __name__ == "__main__":
     unittest.main()
