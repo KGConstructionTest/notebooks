@@ -16,7 +16,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""artificial intelligence\""@en"", ""\""cloud computing\""@en"", ""\""e-commerce\""@en"", ""\""enterprise\""@en"", ""\""entertainment\""@en"", ""\""online advertising\""@en"", ""\""streaming media\""@en""]","[""<https://example.org/wikidata-description/artificial_intelligence>"", ""<https://example.org/wikidata-description/cloud_computing>"", ""<https://example.org/wikidata-description/digital_streaming>"", ""<https://example.org/wikidata-description/e_commerce>"", ""<https://example.org/wikidata-description/entertainment>"", ""<https://example.org/wikidata-description/online_advertising>""]",0.07163600000785664,
+ORDER BY ?answer","[""\""artificial intelligence\""@en"", ""\""cloud computing\""@en"", ""\""e-commerce\""@en"", ""\""enterprise\""@en"", ""\""entertainment\""@en"", ""\""online advertising\""@en"", ""\""streaming media\""@en""]","[""<https://example.org/wikidata-description/artificial_intelligence>"", ""<https://example.org/wikidata-description/cloud_computing>"", ""<https://example.org/wikidata-description/digital_streaming>"", ""<https://example.org/wikidata-description/e_commerce>"", ""<https://example.org/wikidata-description/entertainment>"", ""<https://example.org/wikidata-description/online_advertising>""]",0.06724709999980405,
 Amazon_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -28,7 +28,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""engage\"""", ""\""engage_in\"""", ""\""label\""""]","[""\""engaged_in\"""", ""\""label\""""]",0.034142799995606765,
+ORDER BY ?answer","[""\""be\"""", ""\""engage\"""", ""\""engage_in\"""", ""\""label\""""]","[""\""engaged_in\"""", ""\""label\""""]",0.03305329999420792,
 Amazon_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q3884> }
   FILTER EXISTS {
@@ -37,7 +37,7 @@ Amazon_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q3884>""]","[""<http://www.wikidata.org/entity/Q3884>""]",0.010523599979933351,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q3884>""]","[""<http://www.wikidata.org/entity/Q3884>""]",0.010448099987115711,
 Amazon_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -55,7 +55,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Brazil\""@en""]","[""<https://example.org/wikidata-description/North_Region>""]",0.07198959999368526,
+ORDER BY ?answer","[""\""Brazil\""@en""]","[""<https://example.org/wikidata-description/North_Region>""]",0.06637789998785593,
 Amazon_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -67,7 +67,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be_of\"""", ""\""have\"""", ""\""label\""""]","[""\""area\"""", ""\""label\"""", ""\""largest_by_area\"""", ""\""located_in\""""]",0.03530089999549091,
+ORDER BY ?answer","[""\""be_of\"""", ""\""have\"""", ""\""label\""""]","[""\""area\"""", ""\""label\"""", ""\""largest_by_area\"""", ""\""located_in\""""]",0.03487850000965409,
 Amazon_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q40040> }
   FILTER EXISTS {
@@ -76,7 +76,7 @@ Amazon_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q40040>""]","[""<http://www.wikidata.org/entity/Q40040>""]",0.010127299989107996,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q40040>""]","[""<http://www.wikidata.org/entity/Q40040>""]",0.010841300012543797,
 Forest_Woodland_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -94,7 +94,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Brussels-Capital Region\""@en""]",[],0.07296989997848868,
+ORDER BY ?answer","[""\""Brussels-Capital Region\""@en""]",[],0.06110259998240508,
 Forest_Woodland_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -106,7 +106,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be_of\"""", ""\""label\""""]",[],0.05904020002344623,
+ORDER BY ?answer","[""\""be_of\"""", ""\""label\""""]",[],0.034618300007423386,
 Forest_Woodland_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q72946> }
   FILTER EXISTS {
@@ -115,7 +115,7 @@ Forest_Woodland_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q72946>""]",[],0.018111800018232316,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q72946>""]",[],0.009973600012017414,
 Forest_Woodland_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -133,7 +133,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Ashburton\""@en"", ""\""Teignbridge\""@en"", ""\""east\""@en"", ""\""hamlet\""@en""]","[""\""Ashburton\""@en"", ""\""Teignbridge\""@en""]",0.13406100001884624,
+ORDER BY ?answer","[""\""Ashburton\""@en"", ""\""Teignbridge\""@en"", ""\""east\""@en"", ""\""hamlet\""@en""]","[""\""Ashburton\""@en"", ""\""Teignbridge\""@en""]",0.06377280000015162,
 Forest_Woodland_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -145,7 +145,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""label\"""", ""\""lie\"""", ""\""lie_of\""""]","[""\""distance_from\"""", ""\""label\"""", ""\""lies_east_of\"""", ""\""located_in\""""]",0.03465200000209734,
+ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""label\"""", ""\""lie\"""", ""\""lie_of\""""]","[""\""distance_from\"""", ""\""label\"""", ""\""lies_east_of\"""", ""\""located_in\""""]",0.07381999999051914,
 Forest_Woodland_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q2615722> }
   FILTER EXISTS {
@@ -154,7 +154,7 @@ Forest_Woodland_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q2615722>""]",[],0.01024100001086481,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q2615722>""]",[],0.009605700004613027,
 House_Building_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -172,7 +172,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""building\""@en"", ""<http://www.wikidata.org/entity/Q173725>"", ""<http://www.wikidata.org/entity/Q723897>""]","[""\""air conditioning\""@en"", ""\""complex structure\""@en"", ""\""electrical\""@en"", ""\""heating\""@en"", ""\""hut\""@en"", ""\""plumbing\""@en"", ""\""residential building\""@en"", ""\""ventilation\""@en""]",0.0888023000152316,
+ORDER BY ?answer","[""\""building\""@en"", ""<http://www.wikidata.org/entity/Q173725>"", ""<http://www.wikidata.org/entity/Q723897>""]","[""\""air conditioning\""@en"", ""\""complex structure\""@en"", ""\""electrical\""@en"", ""\""heating\""@en"", ""\""hut\""@en"", ""\""plumbing\""@en"", ""\""residential building\""@en"", ""\""ventilation\""@en""]",0.08430650000809692,
 House_Building_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -184,7 +184,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""label\"""", ""\""outfit\"""", ""\""range_in\""""]","[""\""complexity\"""", ""\""has_part\"""", ""\""label\"""", ""\""subClassOf\""""]",0.04541299998527393,
+ORDER BY ?answer","[""\""be\"""", ""\""label\"""", ""\""outfit\"""", ""\""range_in\""""]","[""\""complexity\"""", ""\""has_part\"""", ""\""label\"""", ""\""subClassOf\""""]",0.04852800001390278,
 House_Building_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q3947> }
   FILTER EXISTS {
@@ -193,7 +193,7 @@ House_Building_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q3947>""]",[],0.010859200003324077,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q3947>""]",[],0.00977720000082627,
 House_Building_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -211,7 +211,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en"", ""<http://www.wikidata.org/entity/Q14859560>"", ""<http://www.wikidata.org/entity/Q1575388>"", ""<http://www.wikidata.org/entity/Q2574811>""]","[""\""aesthetic reasons\""@en"", ""\""building materials\""@en"", ""\""enclosed structure\""@en"", ""\""ground conditions\""@en"", ""\""land prices\""@en"", ""\""prestige\""@en"", ""\""specific use\""@en"", ""\""weather conditions\""@en"", ""<https://example.org/wikidata-description/complexity>"", ""<https://example.org/wikidata-description/environmental_factors>"", ""<https://example.org/wikidata-description/materials>"", ""<https://example.org/wikidata-description/purpose>""]",0.09225709998281673,
+ORDER BY ?answer","[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en"", ""<http://www.wikidata.org/entity/Q14859560>"", ""<http://www.wikidata.org/entity/Q1575388>"", ""<http://www.wikidata.org/entity/Q2574811>""]","[""\""aesthetic reasons\""@en"", ""\""building materials\""@en"", ""\""enclosed structure\""@en"", ""\""ground conditions\""@en"", ""\""land prices\""@en"", ""\""prestige\""@en"", ""\""specific use\""@en"", ""\""weather conditions\""@en"", ""<https://example.org/wikidata-description/complexity>"", ""<https://example.org/wikidata-description/environmental_factors>"", ""<https://example.org/wikidata-description/materials>"", ""<https://example.org/wikidata-description/purpose>""]",0.08559810000588186,
 House_Building_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -223,7 +223,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""adapt_in\"""", ""\""adapt_throughout\"""", ""\""be\"""", ""\""be_with\"""", ""\""label\"""", ""\""land\""""]","[""\""environmental_factors\"""", ""\""has_property\"""", ""\""label\"""", ""\""materials\"""", ""\""purpose\"""", ""\""subClassOf\""""]",0.046432799979811534,
+ORDER BY ?answer","[""\""adapt_in\"""", ""\""adapt_throughout\"""", ""\""be\"""", ""\""be_with\"""", ""\""label\"""", ""\""land\""""]","[""\""environmental_factors\"""", ""\""has_property\"""", ""\""label\"""", ""\""materials\"""", ""\""purpose\"""", ""\""subClassOf\""""]",0.044567300006747246,
 House_Building_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q41176> }
   FILTER EXISTS {
@@ -232,7 +232,7 @@ House_Building_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q41176>""]",[],0.010806100006448105,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q41176>""]",[],0.010386400012066588,
 Lake_Pond_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -250,7 +250,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Dry\""@en"", ""<http://www.wikidata.org/entity/Q12581627>""]","[""<https://example.org/wikidata-description/basin>"", ""<https://example.org/wikidata-description/body_of_water>""]",0.07440569999744184,
+ORDER BY ?answer","[""\""Dry\""@en"", ""<http://www.wikidata.org/entity/Q12581627>""]","[""<https://example.org/wikidata-description/basin>"", ""<https://example.org/wikidata-description/body_of_water>""]",0.07380800001556054,
 Lake_Pond_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -262,7 +262,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""label\"""", ""\""surround_by\""""]","[""\""has_ecological_criteria\"""", ""\""has_no_official_criteria\"""", ""\""is_a\"""", ""\""is_fixed\"""", ""\""is_large\"""", ""\""is_naturally_occurring\"""", ""\""is_on_earth_surface\"""", ""\""label\"""", ""\""localized_in\""""]",0.03798699998878874,
+ORDER BY ?answer","[""\""be\"""", ""\""label\"""", ""\""surround_by\""""]","[""\""has_ecological_criteria\"""", ""\""has_no_official_criteria\"""", ""\""is_a\"""", ""\""is_fixed\"""", ""\""is_large\"""", ""\""is_naturally_occurring\"""", ""\""is_on_earth_surface\"""", ""\""label\"""", ""\""localized_in\""""]",0.03700869999011047,
 Lake_Pond_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q23397> }
   FILTER EXISTS {
@@ -271,7 +271,7 @@ Lake_Pond_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q23397>""]",[],0.013071699999272823,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q23397>""]",[],0.010395299992524087,
 Lake_Pond_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -289,7 +289,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en"", ""<http://www.wikidata.org/entity/Q11573>"", ""<http://www.wikidata.org/entity/Q12581627>"", ""<http://www.wikidata.org/entity/Q42817>""]","[""<https://example.org/wikidata-description/body_of_water>""]",0.1078269999998156,
+ORDER BY ?answer","[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en"", ""<http://www.wikidata.org/entity/Q11573>"", ""<http://www.wikidata.org/entity/Q12581627>"", ""<http://www.wikidata.org/entity/Q42817>""]","[""<https://example.org/wikidata-description/body_of_water>""]",0.07025530000100844,
 Lake_Pond_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -301,7 +301,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""cover_by\"""", ""\""distinguish\"""", ""\""distinguish_of\"""", ""\""have\"""", ""\""label\"""", ""\""pool\""""]","[""\""has_depth_criteria\"""", ""\""has_ecological_criteria\"""", ""\""has_no_official_criteria\"""", ""\""has_size_criteria\"""", ""\""has_vegetation_criteria\"""", ""\""helps_distinguish_ecology\"""", ""\""is_a\"""", ""\""is_formed_by_pooling\"""", ""\""is_in_depression\"""", ""\""is_land_based\"""", ""\""is_naturally_or_artificially_formed\"""", ""\""is_small\"""", ""\""is_smaller_than_lake\"""", ""\""is_still\"""", ""\""label\""""]",0.046899199980543926,
+ORDER BY ?answer","[""\""be\"""", ""\""cover_by\"""", ""\""distinguish\"""", ""\""distinguish_of\"""", ""\""have\"""", ""\""label\"""", ""\""pool\""""]","[""\""has_depth_criteria\"""", ""\""has_ecological_criteria\"""", ""\""has_no_official_criteria\"""", ""\""has_size_criteria\"""", ""\""has_vegetation_criteria\"""", ""\""helps_distinguish_ecology\"""", ""\""is_a\"""", ""\""is_formed_by_pooling\"""", ""\""is_in_depression\"""", ""\""is_land_based\"""", ""\""is_naturally_or_artificially_formed\"""", ""\""is_small\"""", ""\""is_smaller_than_lake\"""", ""\""is_still\"""", ""\""label\""""]",0.03770409998833202,
 Lake_Pond_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q12719646> }
   FILTER EXISTS {
@@ -310,7 +310,7 @@ Lake_Pond_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q12719646>""]",[],0.011525799985975027,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q12719646>""]",[],0.00978160000522621,
 Mercury_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -328,7 +328,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q2828331>"", ""<http://www.wikidata.org/entity/Q6881511>""]",[],0.0691827000118792,
+ORDER BY ?answer","[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q2828331>"", ""<http://www.wikidata.org/entity/Q6881511>""]",[],0.06320699999923818,
 Mercury_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -340,7 +340,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""label\"""", ""\""produce_between\"""", ""\""produce_by\""""]",[],0.12736180002684705,
+ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""label\"""", ""\""produce_between\"""", ""\""produce_by\""""]",[],0.03522550000343472,
 Mercury_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q613883> }
   FILTER EXISTS {
@@ -349,7 +349,7 @@ Mercury_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q613883>""]",[],0.00996669998858124,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q613883>""]",[],0.012210399989271536,
 Mercury_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -367,7 +367,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q2828331>"", ""<http://www.wikidata.org/entity/Q6881511>""]",[],0.06684740001219325,
+ORDER BY ?answer","[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q2828331>"", ""<http://www.wikidata.org/entity/Q6881511>""]",[],0.12923449999652803,
 Mercury_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -379,7 +379,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""label\"""", ""\""produce_between\"""", ""\""produce_by\""""]",[],0.03379980000318028,
+ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""label\"""", ""\""produce_between\"""", ""\""produce_by\""""]",[],0.03461009997408837,
 Mercury_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q1231263> }
   FILTER EXISTS {
@@ -388,7 +388,7 @@ Mercury_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q1231263>""]",[],0.012836500012781471,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q1231263>""]",[],0.009608399996068329,
 Mountain_Hill_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -406,7 +406,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Steep\""@en"", ""\""bedrock\""@en"", ""\""hill\""@en"", ""\""part\""@en"", ""\""planetary surface\""@en""]","[""\""hill\""@en""]",0.08499590001883917,
+ORDER BY ?answer","[""\""Steep\""@en"", ""\""bedrock\""@en"", ""\""hill\""@en"", ""\""part\""@en"", ""\""planetary surface\""@en""]","[""\""hill\""@en""]",0.06312459998298436,
 Mountain_Hill_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -418,7 +418,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""expose\"""", ""\""have\"""", ""\""label\""""]","[""\""compared_to\"""", ""\""description\"""", ""\""label\""""]",0.042288900003768504,
+ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""expose\"""", ""\""have\"""", ""\""label\""""]","[""\""compared_to\"""", ""\""description\"""", ""\""label\""""]",0.031069499993463978,
 Mountain_Hill_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q8502> }
   FILTER EXISTS {
@@ -427,7 +427,7 @@ Mountain_Hill_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q8502>""]",[],0.010340699984226376,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q8502>""]",[],0.01063929998781532,
 Mountain_Hill_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -445,7 +445,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""England\""@en"", ""\""United States\""@en"", ""\""mountain\""@en"", ""\""thirty-sixth\""@en""]","[""\""mountain\""@en""]",0.06321110000135377,
+ORDER BY ?answer","[""\""England\""@en"", ""\""United States\""@en"", ""\""mountain\""@en"", ""\""thirty-sixth\""@en""]","[""\""mountain\""@en""]",0.060055400012061,
 Mountain_Hill_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -457,7 +457,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""label\""""]","[""\""common_surname_in\"""", ""\""compared_to\"""", ""\""is_a_surname\"""", ""\""label\"""", ""\""rank_in_england\"""", ""\""rank_in_scotland\"""", ""\""rank_in_united_states\""""]",0.03295369999250397,
+ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""label\""""]","[""\""common_surname_in\"""", ""\""compared_to\"""", ""\""is_a_surname\"""", ""\""label\"""", ""\""rank_in_england\"""", ""\""rank_in_scotland\"""", ""\""rank_in_united_states\""""]",0.03103680000640452,
 Mountain_Hill_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q973239> }
   FILTER EXISTS {
@@ -466,7 +466,7 @@ Mountain_Hill_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q973239>""]",[],0.010775499977171421,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q973239>""]",[],0.009952899999916553,
 Python_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -484,7 +484,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]","[""\""Reticulated python\""@en""]",0.06742440001107752,
+ORDER BY ?answer","[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]","[""\""Reticulated python\""@en""]",0.07132409999030642,
 Python_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -496,7 +496,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]","[""\""applies_to\"""", ""\""emphasizes\"""", ""\""family\"""", ""\""has\"""", ""\""is_a\"""", ""\""label\"""", ""\""native_to\"""", ""\""part_of\"""", ""\""proposed_by\"""", ""\""proposed_in\"""", ""\""supports\"""", ""\""uses\""""]",0.03608150000218302,
+ORDER BY ?answer","[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]","[""\""applies_to\"""", ""\""emphasizes\"""", ""\""family\"""", ""\""has\"""", ""\""is_a\"""", ""\""label\"""", ""\""native_to\"""", ""\""part_of\"""", ""\""proposed_by\"""", ""\""proposed_in\"""", ""\""supports\"""", ""\""uses\""""]",0.04042860001209192,
 Python_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q28865> }
   FILTER EXISTS {
@@ -505,7 +505,7 @@ Python_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q28865>""]","[""<http://www.wikidata.org/entity/Q28865>""]",0.010808000020915642,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q28865>""]","[""<http://www.wikidata.org/entity/Q28865>""]",0.010406299988972023,
 Python_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -523,7 +523,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]","[""\""Reticulated python\""@en""]",0.07017319998703897,
+ORDER BY ?answer","[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]","[""\""Reticulated python\""@en""]",0.0689264000102412,
 Python_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -535,7 +535,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]","[""\""applies_to\"""", ""\""emphasizes\"""", ""\""family\"""", ""\""has\"""", ""\""is_a\"""", ""\""label\"""", ""\""native_to\"""", ""\""part_of\"""", ""\""proposed_by\"""", ""\""proposed_in\"""", ""\""supports\"""", ""\""uses\""""]",0.036575700010871515,
+ORDER BY ?answer","[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]","[""\""applies_to\"""", ""\""emphasizes\"""", ""\""family\"""", ""\""has\"""", ""\""is_a\"""", ""\""label\"""", ""\""native_to\"""", ""\""part_of\"""", ""\""proposed_by\"""", ""\""proposed_in\"""", ""\""supports\"""", ""\""uses\""""]",0.033587300014914945,
 Python_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q271218> }
   FILTER EXISTS {
@@ -544,7 +544,7 @@ Python_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q271218>""]","[""<http://www.wikidata.org/entity/Q271218>""]",0.0100838000071235,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q271218>""]","[""<http://www.wikidata.org/entity/Q271218>""]",0.012988800008315593,
 River_Stream_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -562,7 +562,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en"", ""<http://www.wikidata.org/entity/Q12142910>"", ""<http://www.wikidata.org/entity/Q15324>""]","[""\""lake\""@en"", ""\""ocean\""@en"", ""\""watercourse\""@en""]",0.06577169999945909,
+ORDER BY ?answer","[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en"", ""<http://www.wikidata.org/entity/Q12142910>"", ""<http://www.wikidata.org/entity/Q15324>""]","[""\""lake\""@en"", ""\""ocean\""@en"", ""\""watercourse\""@en""]",0.06528059998527169,
 River_Stream_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -574,7 +574,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""flow_on\"""", ""\""flow_towards\"""", ""\""inside\"""", ""\""label\"""", ""\""run\""""]","[""\""flows_during\"""", ""\""flows_towards\"""", ""\""is_a_type_of\"""", ""\""label\"""", ""\""may_run_dry\""""]",0.037335700006224215,
+ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""flow_on\"""", ""\""flow_towards\"""", ""\""inside\"""", ""\""label\"""", ""\""run\""""]","[""\""flows_during\"""", ""\""flows_towards\"""", ""\""is_a_type_of\"""", ""\""label\"""", ""\""may_run_dry\""""]",0.03414519998477772,
 River_Stream_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q4022> }
   FILTER EXISTS {
@@ -583,7 +583,7 @@ River_Stream_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q4022>""]",[],0.0547499000094831,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q4022>""]",[],0.012514599977293983,
 River_Stream_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -601,7 +601,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en"", ""<http://www.wikidata.org/entity/Q15324>"", ""<http://www.wikidata.org/entity/Q1704572>""]","[""\""channel\""@en"", ""\""watercourse\""@en""]",0.07940650000819005,
+ORDER BY ?answer","[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en"", ""<http://www.wikidata.org/entity/Q15324>"", ""<http://www.wikidata.org/entity/Q1704572>""]","[""\""channel\""@en"", ""\""watercourse\""@en""]",0.06538369998452254,
 River_Stream_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -613,7 +613,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""flow_of\"""", ""\""flow_within\"""", ""\""label\""""]","[""\""flows_within\"""", ""\""is_a_type_of\"""", ""\""is_continuous\"""", ""\""label\""""]",0.040815799991833046,
+ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""flow_of\"""", ""\""flow_within\"""", ""\""label\""""]","[""\""flows_within\"""", ""\""is_a_type_of\"""", ""\""is_continuous\"""", ""\""label\""""]",0.030483099981211126,
 River_Stream_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q47521> }
   FILTER EXISTS {
@@ -622,7 +622,7 @@ River_Stream_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q47521>""]",[],0.010087600006954744,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q47521>""]",[],0.012476200005039573,
 Saturn_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -640,7 +640,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]","[""<http://www.wikidata.org/entity/Q15047>"", ""<http://www.wikidata.org/entity/Q17751>"", ""<http://www.wikidata.org/entity/Q17782>"", ""<http://www.wikidata.org/entity/Q18178>"", ""<http://www.wikidata.org/entity/Q18199>"", ""<http://www.wikidata.org/entity/Q18211>"", ""<http://www.wikidata.org/entity/Q18247>"", ""<http://www.wikidata.org/entity/Q2565>"", ""<http://www.wikidata.org/entity/Q70072805>"", ""<http://www.wikidata.org/entity/Q70072813>"", ""<http://www.wikidata.org/entity/Q70072816>"", ""<http://www.wikidata.org/entity/Q70141842>"", ""<http://www.wikidata.org/entity/Q70141925>"", ""<http://www.wikidata.org/entity/Q70141960>"", ""<http://www.wikidata.org/entity/Q714789>""]",0.07509470000513829,
+ORDER BY ?answer","[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]","[""<http://www.wikidata.org/entity/Q15047>"", ""<http://www.wikidata.org/entity/Q17751>"", ""<http://www.wikidata.org/entity/Q17782>"", ""<http://www.wikidata.org/entity/Q18178>"", ""<http://www.wikidata.org/entity/Q18199>"", ""<http://www.wikidata.org/entity/Q18211>"", ""<http://www.wikidata.org/entity/Q18247>"", ""<http://www.wikidata.org/entity/Q2565>"", ""<http://www.wikidata.org/entity/Q70072805>"", ""<http://www.wikidata.org/entity/Q70072813>"", ""<http://www.wikidata.org/entity/Q70072816>"", ""<http://www.wikidata.org/entity/Q70141842>"", ""<http://www.wikidata.org/entity/Q70141925>"", ""<http://www.wikidata.org/entity/Q70141960>"", ""<http://www.wikidata.org/entity/Q714789>""]",0.0722894000064116,
 Saturn_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -652,7 +652,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""describe\"""", ""\""label\""""]","[""\""class\"""", ""\""domain\"""", ""\""label\"""", ""\""moon\"""", ""\""position\"""", ""\""radius\""""]",0.0395247999986168,
+ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""describe\"""", ""\""label\""""]","[""\""class\"""", ""\""domain\"""", ""\""label\"""", ""\""moon\"""", ""\""position\"""", ""\""radius\""""]",0.07955570000922307,
 Saturn_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q134388> }
   FILTER EXISTS {
@@ -661,7 +661,7 @@ Saturn_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q134388>""]",[],0.009782100009033456,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q134388>""]",[],0.013080700009595603,
 Saturn_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -679,7 +679,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]","[""<http://www.wikidata.org/entity/Q15047>"", ""<http://www.wikidata.org/entity/Q17751>"", ""<http://www.wikidata.org/entity/Q17782>"", ""<http://www.wikidata.org/entity/Q18178>"", ""<http://www.wikidata.org/entity/Q18199>"", ""<http://www.wikidata.org/entity/Q18211>"", ""<http://www.wikidata.org/entity/Q18247>"", ""<http://www.wikidata.org/entity/Q2565>"", ""<http://www.wikidata.org/entity/Q70072805>"", ""<http://www.wikidata.org/entity/Q70072813>"", ""<http://www.wikidata.org/entity/Q70072816>"", ""<http://www.wikidata.org/entity/Q70141842>"", ""<http://www.wikidata.org/entity/Q70141925>"", ""<http://www.wikidata.org/entity/Q70141960>"", ""<http://www.wikidata.org/entity/Q714789>""]",0.07545779997599311,
+ORDER BY ?answer","[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]","[""<http://www.wikidata.org/entity/Q15047>"", ""<http://www.wikidata.org/entity/Q17751>"", ""<http://www.wikidata.org/entity/Q17782>"", ""<http://www.wikidata.org/entity/Q18178>"", ""<http://www.wikidata.org/entity/Q18199>"", ""<http://www.wikidata.org/entity/Q18211>"", ""<http://www.wikidata.org/entity/Q18247>"", ""<http://www.wikidata.org/entity/Q2565>"", ""<http://www.wikidata.org/entity/Q70072805>"", ""<http://www.wikidata.org/entity/Q70072813>"", ""<http://www.wikidata.org/entity/Q70072816>"", ""<http://www.wikidata.org/entity/Q70141842>"", ""<http://www.wikidata.org/entity/Q70141925>"", ""<http://www.wikidata.org/entity/Q70141960>"", ""<http://www.wikidata.org/entity/Q714789>""]",0.07516030000988394,
 Saturn_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -691,7 +691,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""describe\"""", ""\""label\""""]","[""\""class\"""", ""\""domain\"""", ""\""label\"""", ""\""moon\"""", ""\""position\"""", ""\""radius\""""]",0.0382095999957528,
+ORDER BY ?answer","[""\""be\"""", ""\""be_in\"""", ""\""describe\"""", ""\""label\""""]","[""\""class\"""", ""\""domain\"""", ""\""label\"""", ""\""moon\"""", ""\""position\"""", ""\""radius\""""]",0.03942690000985749,
 Saturn_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q193> }
   FILTER EXISTS {
@@ -700,7 +700,7 @@ Saturn_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q193>""]","[""<http://www.wikidata.org/entity/Q193>""]",0.015979699994204566,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q193>""]","[""<http://www.wikidata.org/entity/Q193>""]",0.013215099985245615,
 Seal_01_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -718,7 +718,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""award\""@en"", ""\""songwriter\""@en"", ""<http://www.wikidata.org/entity/Q134556>"", ""<http://www.wikidata.org/entity/Q2596417>"", ""<http://www.wikidata.org/entity/Q40292>""]","[""<https://example.org/wikidata-description/brit_award>"", ""<https://example.org/wikidata-description/british_singer>"", ""<https://example.org/wikidata-description/grammy_award>"", ""<https://example.org/wikidata-description/mtv_video_music_award>"", ""<https://example.org/wikidata-description/record_producer>"", ""<https://example.org/wikidata-description/songwriter>""]",0.06926730001578107,
+ORDER BY ?answer","[""\""award\""@en"", ""\""songwriter\""@en"", ""<http://www.wikidata.org/entity/Q134556>"", ""<http://www.wikidata.org/entity/Q2596417>"", ""<http://www.wikidata.org/entity/Q40292>""]","[""<https://example.org/wikidata-description/brit_award>"", ""<https://example.org/wikidata-description/british_singer>"", ""<https://example.org/wikidata-description/grammy_award>"", ""<https://example.org/wikidata-description/mtv_video_music_award>"", ""<https://example.org/wikidata-description/record_producer>"", ""<https://example.org/wikidata-description/songwriter>""]",0.06105580000439659,
 Seal_01_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -730,7 +730,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""label\""""]","[""\""label\"""", ""\""recipient_of\"""", ""\""sold\"""", ""\""type\""""]",0.033216799987712875,
+ORDER BY ?answer","[""\""be\"""", ""\""be_of\"""", ""\""label\""""]","[""\""label\"""", ""\""recipient_of\"""", ""\""sold\"""", ""\""type\""""]",0.03237189998617396,
 Seal_01_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q218091> }
   FILTER EXISTS {
@@ -739,7 +739,7 @@ Seal_01_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q218091>""]",[],0.012857999972766265,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q218091>""]",[],0.01223520000348799,
 Seal_02_01,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?neighbor . }
@@ -757,7 +757,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer","[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en"", ""<http://www.wikidata.org/entity/Q152>""]",[],0.06707739998819306,
+ORDER BY ?answer","[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en"", ""<http://www.wikidata.org/entity/Q152>""]",[],0.06329540000297129,
 Seal_02_02,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?answer WHERE {
   { ?subject ?predicate ?object . }
@@ -769,7 +769,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer","[""\""be\"""", ""\""be_about\"""", ""\""label\"""", ""\""provide\"""", ""\""provide_on\""""]","[""\""aims_to_provide\"""", ""\""label\"""", ""\""purpose\""""]",0.032706899975892156,
+ORDER BY ?answer","[""\""be\"""", ""\""be_about\"""", ""\""label\"""", ""\""provide\"""", ""\""provide_on\""""]","[""\""aims_to_provide\"""", ""\""label\"""", ""\""purpose\""""]",0.03187370000523515,
 Seal_02_03,"SELECT DISTINCT ?answer WHERE {
   VALUES ?answer { <http://www.wikidata.org/entity/Q7439813> }
   FILTER EXISTS {
@@ -778,4 +778,4 @@ Seal_02_03,"SELECT DISTINCT ?answer WHERE {
     { ?subject ?predicate ?answer . }
   }
 }
-ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q7439813>""]",[],0.012959999992744997,
+ORDER BY ?answer","[""<http://www.wikidata.org/entity/Q7439813>""]",[],0.012957399972947314,

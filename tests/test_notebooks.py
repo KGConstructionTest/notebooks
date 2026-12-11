@@ -214,6 +214,32 @@ class EvaluationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "distinct|overwrite"):
                 self.ns["validate_evaluation_paths"](root / "gold.csv", inputs, queries, outputs)
 
+    def test_each_plot_cell_renders_one_chart_and_one_pipeline(self):
+        notebook = nbformat.read(ROOT / "task_evaluate.ipynb", as_version=4)
+        chart_cells = []
+        for cell in notebook.cells:
+            if cell.cell_type != "code" or cell.source.startswith("def "):
+                continue
+            tree = ast.parse(cell.source)
+            calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                     and isinstance(node.func, ast.Name) and node.func.id.startswith("plot_")]
+            if calls:
+                self.assertEqual(len(calls), 1)
+                self.assertFalse(any(isinstance(node, (ast.For, ast.While)) for node in ast.walk(tree)))
+                chart_cells.append(cell)
+        self.assertEqual(len(chart_cells), 20)
+        rows = [{"pipeline": pipeline, "label": "F1", "llama": value, "qwen": value + .1}
+                for pipeline, value in (("kg_a", .1), ("kg_b", .4), ("kg_c", .8))]
+        figures = []
+        with patch.object(self.ns["plt"], "show", side_effect=lambda: figures.append(self.ns["plt"].gcf())):
+            self.ns["plot_model_comparison"](rows, "Models", "kg_b")
+        self.assertEqual(len(figures), 1)
+        self.assertEqual(len(figures[0].axes), 1)
+        axis = figures[0].axes[0]
+        self.assertEqual(axis.get_title(), "KG_B")
+        self.assertEqual([bar.get_width() for bar in axis.patches], [.4, .5])
+        self.assertTrue(axis.yaxis_inverted())
+
     def test_exact_terms_and_identifier_presence_use_the_full_graph(self):
         metrics = self.ns["answer_metrics"]
         self.assertAlmostEqual(metrics(["a", "b"], ["b", "c", "d"])["answer_f1"], .4)
