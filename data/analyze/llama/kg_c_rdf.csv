@@ -1,0 +1,244 @@
+"identifier","rdf","creation_duration_seconds"
+"Amazon","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q133848906 rdfs:label ""Amazon.com, Inc.""@en .
+kg:amazon_com rdfs:label ""American multinational technology company""@en .
+kg:amazon_com kg:engaged_in kg:e-commerce .
+kg:amazon_com kg:engaged_in kg:cloud_computing .
+kg:amazon_com kg:engaged_in kg:online_advertising .
+kg:amazon_com kg:engaged_in kg:digital_streaming .
+kg:amazon_com kg:engaged_in kg:entertainment .
+kg:amazon_com kg:engaged_in kg:artificial_intelligence .
+
+wd:Q133848906 a kg:american_multinational_technology_company .
+
+kg:amazonas rdfs:label ""state of Brazil""@en .
+kg:amazonas kg:located_in wd:North_Role .
+kg:amazonas kg:largest_by_area wd:Brazil .
+kg:amazonas kg:ninth_largest_country_subdivision wd:world .
+kg:amazonas kg:area ""1570745.7""^^xsd:integer .
+
+wd:Brazil rdfs:label ""country""@en .
+wd:North_Role rdfs:label ""region""@en .
+wd:world rdfs:label ""geographical entity""@en .","254.200594"
+"Forest_Woodland","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:forest_or_vorst rdfs:label ""Forest or Vorst""@en .
+wd:Q187528 rdfs:label ""R.S.C. Anderlecht""@en .
+wd:Q2306862 rdfs:label ""Ixelles SC""@en .
+wd:Q815515 rdfs:label ""Belgium national under-21 football team""@en .
+kg:brussels_capital_region rdfs:label ""Brussels-Capital Region""@en .
+wd:Q187528 kg:part_of kg:brussels_capital_region .
+wd:Q2306862 kg:part_of kg:brussels_capital_region .
+wd:Q815515 kg:part_of kg:brussels_capital_region .
+kg:belgium rdfs:label ""Belgium""@en .
+wd:Q187528 kg:located_in kg:belgium .
+wd:Q2306862 kg:located_in kg:belgium .
+wd:Q815515 kg:located_in kg:belgium .
+kg:anderlecht rdfs:label ""Anderlecht""@en .
+wd:Q187528 rdfs:label ""R.S.C. Anderlecht""@en .
+kg:ixelles rdfs:label ""Ixelles""@en .
+wd:Q2306862 rdfs:label ""Ixelles SC""@en .
+kg:uclle rdfs:label ""Uccle""@en .
+kg:saint_gilles rdfs:label ""Saint-Gilles""@en .
+kg:drogenbos rdfs:label ""Drogenbos""@en .
+kg:woodland rdfs:label ""Woodland""@en .
+wd:Q187528 kg:part_of kg:uclle .
+wd:Q2306862 kg:part_of kg:saint_gilles .
+wd:Q815515 kg:part_of kg:drogenbos .
+kg:teignbridge rdfs:label ""Teignbridge""@en .
+kg:devon rdfs:label ""Devon""@en .
+kg:england rdfs:label ""England""@en .
+kg:ashburton rdfs:label ""Ashburton""@en .","533.337110"
+"House_Building","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q1056679 rdfs:label ""Hutnik Nowa Huta""@en .
+kg:structure rdfs:label ""structure""@en .
+wd:Q11701 rdfs:label ""United States House of Representatives""@en .
+wd:Q2670027 rdfs:label ""the House of Representatives of the Republic of Indonesia""@en .
+wd:Q60981797 rdfs:label ""Buildings Protected by Detailed Plans of the City of Helsinki""@en .
+
+kg:residential_building kg:is_a wd:Q11701 .
+kg:residential_building kg:part_of kg:structure .
+kg:hut kg:is_a kg:residential_building .
+wd:Q1056679 kg:is_a kg:hut .
+kg:masonry_structure kg:is_a kg:residential_building .
+kg:concrete_structure kg:is_a kg:residential_building .
+
+kg:building kg:part_of kg:structure .
+wd:Q60981797 kg:part_of kg:building .
+kg:edifice kg:part_of kg:structure .
+wd:Q2670027 kg:part_of kg:edifice .
+
+kg:house kg:is_a kg:residential_building .
+wd:Q11701 kg:has_part kg:house .
+wd:Q2670027 kg:has_part kg:house .","621.540370"
+"Mercury","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:mercury_brand rdfs:label ""Mercury""@en .
+wd:Q44294 rdfs:label ""Ford Motor Company""@en .
+wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
+wd:Q113067503 rdfs:label ""Albertville""@en .
+wd:Q4712299 rdfs:label ""Albertville""@en .
+
+kg:mercury_brand kg:established_by wd:Q552844 .
+kg:mercury_brand kg:produced_by wd:Q44294 .
+kg:mercury_brand kg:brand_of wd:Q113067503 .
+kg:mercury_brand kg:brand_of wd:Q4712299 .
+kg:mercury_brand rdfs:label ""Mercury""@en .
+
+wd:Q44294 kg:owns kg:mercury_brand .
+wd:Q552844 kg:created kg:mercury_brand .
+wd:Q113067503 kg:located_in kg:mercury_brand .
+wd:Q4712299 kg:located_in kg:mercury_brand .
+
+kg:mercury_brand kg:established ""1938""^^xsd:gYear .
+kg:mercury_brand kg:ended ""2011""^^xsd:gYear .","311.246714"
+"Mountain_Hill","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:mountain rdfs:label ""large natural elevation of the Earth's surface""@en .
+wd:Q8502 rdfs:label ""mountain""@en .
+wd:Q54050 rdfs:label ""hill""@en .
+kg:hill kg:description ""landform that extends above the surrounding terrain in lower mountain ranges, smaller and less steep than a mountain""@en .
+kg:hill kg:is_a wd:Q8502 .
+kg:elevation_of_planet kg:has_part kg:mountain .
+wd:Q8502 rdfs:label ""mountain""@en .
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .","295.979053"
+"Python","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:python_genus rdfs:label ""Python""@en .
+wd:Q271218 rdfs:label ""Python""@en .
+wd:Q184018 kg:is_part_of wd:Q271218 .
+wd:Q245183 kg:is_part_of wd:Q271218 .
+wd:Q2716137 kg:is_part_of wd:Q271218 .
+wd:Q764797 kg:is_part_of wd:Q271218 .
+
+kg:python_family rdfs:label ""python""@en .
+wd:Q184018 rdfs:label ""python""@en .
+
+kg:python_molurus_species rdfs:label ""Python molurus""@en .
+wd:Q245183 rdfs:label ""Python molurus""@en .
+
+kg:burmese_python_species rdfs:label ""Burmese python""@en .
+wd:Q2716137 rdfs:label ""Burmese python""@en .
+
+kg:python_sebae_species rdfs:label ""Python sebae""@en .
+wd:Q764797 rdfs:label ""Python sebae""@en .
+
+kg:zoologist rdfs:label ""zoologist""@en .
+wd:Q741829 rdfs:label ""François Marie Daudin""@en .
+
+kg:python_genus kg:description ""genus of reptiles""@en .
+kg:python_family kg:description ""family of snakes""@en .
+kg:python_molurus_species kg:description ""species of snake""@en .
+kg:burmese_python_species kg:description ""species of large nonvenomous snake""@en .
+kg:python_sebae_species kg:description ""species of reptile""@en .
+
+wd:Q271218 kg:has_part wd:Q245183 .
+wd:Q271218 kg:has_part wd:Q2716137 .
+wd:Q271218 kg:has_part wd:Q764797 .","313.133139"
+"River_Stream","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q4022 rdfs:label ""river""@en .
+wd:Q47521 rdfs:label ""stream""@en .
+wd:Q9430 rdfs:label ""ocean""@en .
+
+kg:natural_stream kg:description ""larger natural watercourse"" .
+kg:natural_stream a wd:Q4022 .
+kg:natural_stream kg:flows_into wd:Q9430 .
+kg:natural_stream kg:has_part wd:Q47521 .
+
+wd:Q47521 rdfs:label ""stream""@en .
+wd:Q4022 rdfs:label ""river""@en .
+wd:Q9430 rdfs:label ""ocean""@en .","297.652913"
+"Saturn","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:saturn kg:is_a wd:Q1115393 .
+kg:saturn rdfs:label ""Saturn""@en .
+wd:Q1115393 rdfs:label ""Roman""@en .
+
+kg:saturn kg:part_of kg:solar_system .
+kg:solar_system rdfs:label ""Solar System""@en .
+
+kg:jupiter kg:is_a wd:Q1115393 .
+kg:jupiter rdfs:label ""Jupiter""@en .
+
+kg:earth kg:is_a wd:Q1115393 .
+kg:earth rdfs:label ""Earth""@en .
+
+kg:saturn kg:has_radius ""9""^^xsd:integer .
+kg:sun rdfs:label ""Sun""@en .","287.655503"
+"Seal","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q218091 rdfs:label ""Seal""@en .
+kg:seal kg:description ""British musician, singer, songwriter and record producer""@en .
+wd:Q218091 a kg:person .
+kg:henry_olusegun_olumide_adeola_samuel kg:description ""British musician, singer, songwriter and record producer""@en .
+wd:Q218091 rdfs:label ""Seal""@en .
+kg:sealifebase kg:description ""global online database of information about marine life""@en .
+kg:sealifebase kg:description ""provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish""@en .
+wd:Q218091 a kg:person .
+kg:seal kg:has_albums_sold_over 20000000 .
+kg:seal kg:has_awards_won ""three Brit Awards, four Grammy Awards and an MTV Video Music Award""@en .
+kg:sealifebase kg:description ""marine species""@en .
+wd:Q218091 rdfs:label ""Seal""@en .","169.351770"
+"Lake_Pond","@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix kg: <https://example.org/wikidata-description/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q23397 rdfs:label ""lake""@en .
+kg:naturally_occurring_body_of_water rdfs:label ""naturally occurring body of water""@en .
+wd:Q3253281 rdfs:label ""artificial pond""@en .
+wd:Q23397 kg:is_type_of kg:naturally_occurring_body_of_water .
+wd:Q3253281 kg:is_type_of kg:naturally_occurring_body_of_water .
+kg:naturally_occurring_body_of_water kg:has_size ""relatively large and fixed""@en .
+kg:naturally_occurring_body_of_water kg:located_on wd:Earth_surface .
+wd:Earth_surface rdfs:label ""Earth's surface""@en .
+
+kg:naturally_occurring_body_of_water kg:is_localized_in kg:basin .
+kg:basin rdfs:label ""basin""@en .
+kg:basin kg:has_surrounding wd:land .
+wd:land rdfs:label ""land""@en .
+
+kg:naturally_occurring_body_of_water kg:carries kg:water .
+kg:water rdfs:label ""water""@en .
+
+kg:naturally_occurring_body_of_water kg:is_smaller_than kg:lake .
+kg:lake rdfs:label ""lake""@en .
+
+wd:Q3253281 kg:has_size ""small and still""@en .
+wd:Q3253281 kg:formed_by_pooling wd:water_inside_depression .
+wd:depression rdfs:label ""depression""@en .
+wd:water_inside_depression rdfs:label ""pooling water inside depression""@en .
+
+kg:naturally_occurring_body_of_water kg:has_size ""relatively large and fixed""@en .","344.089900"

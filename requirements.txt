@@ -1,0 +1,4 @@
+ipykernel
+jupyter
+python-dotenv
+requests
