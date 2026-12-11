@@ -2,4 +2,3 @@ ipykernel
 jupyter
 python-dotenv
 requests
-rdflib
