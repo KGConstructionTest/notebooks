@@ -682,9 +682,7 @@ wd:Q41176 rdfs:label ""building""@en ;
     kg:adapt_in wd:Q14859560 ;
     kg:adapt_throughout wd:Q309 ;
     kg:be wd:Q811979 ;
-    kg:be_with wd:Q83180 ;
-    kg:land wd:Q1575388,
-        wd:Q2574811 .
+    kg:be_with wd:Q83180 .
 
 wd:Q811979 rdfs:label ""built structure""@en .
 
@@ -749,9 +747,7 @@ wd:Q41176 rdfs:label ""building""@en ;
     kg:adapt_in wd:Q14859560 ;
     kg:adapt_throughout wd:Q309 ;
     kg:be wd:Q811979 ;
-    kg:be_with wd:Q83180 ;
-    kg:land wd:Q1575388,
-        wd:Q2574811 .
+    kg:be_with wd:Q83180 .
 
 wd:Q811979 rdfs:label ""built structure""@en .
 
@@ -810,9 +806,7 @@ wd:Q41176 rdfs:label ""building""@en ;
     kg:adapt_in wd:Q14859560 ;
     kg:adapt_throughout wd:Q309 ;
     kg:be wd:Q811979 ;
-    kg:be_with wd:Q83180 ;
-    kg:land wd:Q1575388,
-        wd:Q2574811 .
+    kg:be_with wd:Q83180 .
 
 wd:Q811979 rdfs:label ""built structure""@en .
 
@@ -868,9 +862,7 @@ wd:Q41176 rdfs:label ""building""@en ;
     kg:adapt_in wd:Q14859560 ;
     kg:adapt_throughout wd:Q309 ;
     kg:be wd:Q811979 ;
-    kg:be_with wd:Q83180 ;
-    kg:land wd:Q1575388,
-        wd:Q2574811 .
+    kg:be_with wd:Q83180 .
 
 wd:Q811979 rdfs:label ""built structure""@en .
 
@@ -893,7 +885,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en"", ""<http://www.wikidata.org/entity/Q14859560>"", ""<http://www.wikidata.org/entity/Q1575388>"", ""<http://www.wikidata.org/entity/Q2574811>""]"
+ORDER BY ?answer",entities,"[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en"", ""<http://www.wikidata.org/entity/Q14859560>""]"
 House_Building_02_02,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -935,9 +927,7 @@ wd:Q41176 rdfs:label ""building""@en ;
     kg:adapt_in wd:Q14859560 ;
     kg:adapt_throughout wd:Q309 ;
     kg:be wd:Q811979 ;
-    kg:be_with wd:Q83180 ;
-    kg:land wd:Q1575388,
-        wd:Q2574811 .
+    kg:be_with wd:Q83180 .
 
 wd:Q811979 rdfs:label ""built structure""@en .
 
@@ -954,7 +944,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""adapt_in\"""", ""\""adapt_throughout\"""", ""\""be\"""", ""\""be_with\"""", ""\""label\"""", ""\""land\""""]"
+ORDER BY ?answer",predicates,"[""\""adapt_in\"""", ""\""adapt_throughout\"""", ""\""be\"""", ""\""be_with\"""", ""\""label\""""]"
 House_Building_02_03,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -996,9 +986,7 @@ wd:Q41176 rdfs:label ""building""@en ;
     kg:adapt_in wd:Q14859560 ;
     kg:adapt_throughout wd:Q309 ;
     kg:be wd:Q811979 ;
-    kg:be_with wd:Q83180 ;
-    kg:land wd:Q1575388,
-        wd:Q2574811 .
+    kg:be_with wd:Q83180 .
 
 wd:Q811979 rdfs:label ""built structure""@en .
 
@@ -1028,7 +1016,6 @@ wd:Q170321 rdfs:label ""wetland""@en .
 wd:Q2 rdfs:label ""Earth""@en .
 
 wd:Q23397 rdfs:label ""lake""@en ;
-    kg:be wd:Q12581627 ;
     kg:surround_by wd:Q1470363 .
 
 wd:Q283 rdfs:label ""water""@en .
@@ -1036,8 +1023,6 @@ wd:Q283 rdfs:label ""water""@en .
 wd:Q813672 rdfs:label ""basin""@en .
 
 wd:Q12719646 rdfs:label ""pond""@en ;
-    kg:be wd:Q11573,
-        wd:Q42817 ;
     kg:cover_by wd:Q187997 ;
     kg:distinguish wd:Q7150 ;
     kg:distinguish_of wd:Q12719646 ;
@@ -1069,7 +1054,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""Dry\""@en"", ""<http://www.wikidata.org/entity/Q12581627>""]"
+ORDER BY ?answer",entities,"[""\""Dry\""@en""]"
 Lake_Pond_01_02,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1085,7 +1070,6 @@ wd:Q170321 rdfs:label ""wetland""@en .
 wd:Q2 rdfs:label ""Earth""@en .
 
 wd:Q23397 rdfs:label ""lake""@en ;
-    kg:be wd:Q12581627 ;
     kg:surround_by wd:Q1470363 .
 
 wd:Q283 rdfs:label ""water""@en .
@@ -1093,8 +1077,6 @@ wd:Q283 rdfs:label ""water""@en .
 wd:Q813672 rdfs:label ""basin""@en .
 
 wd:Q12719646 rdfs:label ""pond""@en ;
-    kg:be wd:Q11573,
-        wd:Q42817 ;
     kg:cover_by wd:Q187997 ;
     kg:distinguish wd:Q7150 ;
     kg:distinguish_of wd:Q12719646 ;
@@ -1120,7 +1102,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""be\"""", ""\""label\"""", ""\""surround_by\""""]"
+ORDER BY ?answer",predicates,"[""\""label\"""", ""\""surround_by\""""]"
 Lake_Pond_01_03,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1136,7 +1118,6 @@ wd:Q170321 rdfs:label ""wetland""@en .
 wd:Q2 rdfs:label ""Earth""@en .
 
 wd:Q23397 rdfs:label ""lake""@en ;
-    kg:be wd:Q12581627 ;
     kg:surround_by wd:Q1470363 .
 
 wd:Q283 rdfs:label ""water""@en .
@@ -1144,8 +1125,6 @@ wd:Q283 rdfs:label ""water""@en .
 wd:Q813672 rdfs:label ""basin""@en .
 
 wd:Q12719646 rdfs:label ""pond""@en ;
-    kg:be wd:Q11573,
-        wd:Q42817 ;
     kg:cover_by wd:Q187997 ;
     kg:distinguish wd:Q7150 ;
     kg:distinguish_of wd:Q12719646 ;
@@ -1184,7 +1163,6 @@ wd:Q170321 rdfs:label ""wetland""@en .
 wd:Q2 rdfs:label ""Earth""@en .
 
 wd:Q23397 rdfs:label ""lake""@en ;
-    kg:be wd:Q12581627 ;
     kg:surround_by wd:Q1470363 .
 
 wd:Q283 rdfs:label ""water""@en .
@@ -1192,8 +1170,6 @@ wd:Q283 rdfs:label ""water""@en .
 wd:Q813672 rdfs:label ""basin""@en .
 
 wd:Q12719646 rdfs:label ""pond""@en ;
-    kg:be wd:Q11573,
-        wd:Q42817 ;
     kg:cover_by wd:Q187997 ;
     kg:distinguish wd:Q7150 ;
     kg:distinguish_of wd:Q12719646 ;
@@ -1225,7 +1201,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en"", ""<http://www.wikidata.org/entity/Q11573>"", ""<http://www.wikidata.org/entity/Q12581627>"", ""<http://www.wikidata.org/entity/Q42817>""]"
+ORDER BY ?answer",entities,"[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en"", ""<http://www.wikidata.org/entity/Q12581627>""]"
 Lake_Pond_02_02,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1241,7 +1217,6 @@ wd:Q170321 rdfs:label ""wetland""@en .
 wd:Q2 rdfs:label ""Earth""@en .
 
 wd:Q23397 rdfs:label ""lake""@en ;
-    kg:be wd:Q12581627 ;
     kg:surround_by wd:Q1470363 .
 
 wd:Q283 rdfs:label ""water""@en .
@@ -1249,8 +1224,6 @@ wd:Q283 rdfs:label ""water""@en .
 wd:Q813672 rdfs:label ""basin""@en .
 
 wd:Q12719646 rdfs:label ""pond""@en ;
-    kg:be wd:Q11573,
-        wd:Q42817 ;
     kg:cover_by wd:Q187997 ;
     kg:distinguish wd:Q7150 ;
     kg:distinguish_of wd:Q12719646 ;
@@ -1276,7 +1249,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""be\"""", ""\""cover_by\"""", ""\""distinguish\"""", ""\""distinguish_of\"""", ""\""have\"""", ""\""label\"""", ""\""pool\""""]"
+ORDER BY ?answer",predicates,"[""\""cover_by\"""", ""\""distinguish\"""", ""\""distinguish_of\"""", ""\""have\"""", ""\""label\"""", ""\""pool\""""]"
 Lake_Pond_02_03,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1292,7 +1265,6 @@ wd:Q170321 rdfs:label ""wetland""@en .
 wd:Q2 rdfs:label ""Earth""@en .
 
 wd:Q23397 rdfs:label ""lake""@en ;
-    kg:be wd:Q12581627 ;
     kg:surround_by wd:Q1470363 .
 
 wd:Q283 rdfs:label ""water""@en .
@@ -1300,8 +1272,6 @@ wd:Q283 rdfs:label ""water""@en .
 wd:Q813672 rdfs:label ""basin""@en .
 
 wd:Q12719646 rdfs:label ""pond""@en ;
-    kg:be wd:Q11573,
-        wd:Q42817 ;
     kg:cover_by wd:Q187997 ;
     kg:distinguish wd:Q7150 ;
     kg:distinguish_of wd:Q12719646 ;
@@ -1994,7 +1964,6 @@ wd:Q271218 rdfs:label ""Python""@en ;
         wd:Q399984,
         wd:Q42530 ;
     kg:constrict wd:Q2102 ;
-    kg:constrict_in wd:Q184018 ;
     kg:propose_for wd:Q3437312 ;
     kg:propose_in wd:Q6887 .
 
@@ -2047,7 +2016,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]"
+ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q3437312>""]"
 Python_01_02,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2069,7 +2038,6 @@ wd:Q271218 rdfs:label ""Python""@en ;
         wd:Q399984,
         wd:Q42530 ;
     kg:constrict wd:Q2102 ;
-    kg:constrict_in wd:Q184018 ;
     kg:propose_for wd:Q3437312 ;
     kg:propose_in wd:Q6887 .
 
@@ -2116,7 +2084,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
 Python_01_03,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2138,7 +2106,6 @@ wd:Q271218 rdfs:label ""Python""@en ;
         wd:Q399984,
         wd:Q42530 ;
     kg:constrict wd:Q2102 ;
-    kg:constrict_in wd:Q184018 ;
     kg:propose_for wd:Q3437312 ;
     kg:propose_in wd:Q6887 .
 
@@ -2204,7 +2171,6 @@ wd:Q271218 rdfs:label ""Python""@en ;
         wd:Q399984,
         wd:Q42530 ;
     kg:constrict wd:Q2102 ;
-    kg:constrict_in wd:Q184018 ;
     kg:propose_for wd:Q3437312 ;
     kg:propose_in wd:Q6887 .
 
@@ -2257,7 +2223,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]"
+ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q3437312>""]"
 Python_02_02,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2279,7 +2245,6 @@ wd:Q271218 rdfs:label ""Python""@en ;
         wd:Q399984,
         wd:Q42530 ;
     kg:constrict wd:Q2102 ;
-    kg:constrict_in wd:Q184018 ;
     kg:propose_for wd:Q3437312 ;
     kg:propose_in wd:Q6887 .
 
@@ -2326,7 +2291,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""label\"""", ""\""program_on\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
 Python_02_03,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2348,7 +2313,6 @@ wd:Q271218 rdfs:label ""Python""@en ;
         wd:Q399984,
         wd:Q42530 ;
     kg:constrict wd:Q2102 ;
-    kg:constrict_in wd:Q184018 ;
     kg:propose_for wd:Q3437312 ;
     kg:propose_in wd:Q6887 .
 
@@ -2407,9 +2371,7 @@ wd:Q4022 rdfs:label ""river""@en ;
     kg:flow_on wd:Q11081619 ;
     kg:flow_towards wd:Q23397,
         wd:Q9430 ;
-    kg:inside wd:Q15324 ;
-    kg:run wd:Q12142910,
-        wd:Q1513116 .
+    kg:run wd:Q1513116 .
 
 wd:Q11081619 rdfs:label ""land""@en .
 
@@ -2426,9 +2388,7 @@ wd:Q2897058 rdfs:label ""bank""@en .
 wd:Q355304 rdfs:label ""watercourse""@en .
 
 wd:Q47521 rdfs:label ""stream""@en ;
-    kg:be wd:Q15324,
-        wd:Q1704572,
-        wd:Q355304 ;
+    kg:be wd:Q355304 ;
     kg:be_of wd:Q752112 ;
     kg:flow_of wd:Q1210950 ;
     kg:flow_within wd:Q2897058 .
@@ -2454,7 +2414,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en"", ""<http://www.wikidata.org/entity/Q12142910>"", ""<http://www.wikidata.org/entity/Q15324>""]"
+ORDER BY ?answer",entities,"[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en""]"
 River_Stream_01_02,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2469,9 +2429,7 @@ wd:Q4022 rdfs:label ""river""@en ;
     kg:flow_on wd:Q11081619 ;
     kg:flow_towards wd:Q23397,
         wd:Q9430 ;
-    kg:inside wd:Q15324 ;
-    kg:run wd:Q12142910,
-        wd:Q1513116 .
+    kg:run wd:Q1513116 .
 
 wd:Q11081619 rdfs:label ""land""@en .
 
@@ -2488,9 +2446,7 @@ wd:Q2897058 rdfs:label ""bank""@en .
 wd:Q355304 rdfs:label ""watercourse""@en .
 
 wd:Q47521 rdfs:label ""stream""@en ;
-    kg:be wd:Q15324,
-        wd:Q1704572,
-        wd:Q355304 ;
+    kg:be wd:Q355304 ;
     kg:be_of wd:Q752112 ;
     kg:flow_of wd:Q1210950 ;
     kg:flow_within wd:Q2897058 .
@@ -2510,7 +2466,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""flow_on\"""", ""\""flow_towards\"""", ""\""inside\"""", ""\""label\"""", ""\""run\""""]"
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""flow_on\"""", ""\""flow_towards\"""", ""\""label\"""", ""\""run\""""]"
 River_Stream_01_03,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2525,9 +2481,7 @@ wd:Q4022 rdfs:label ""river""@en ;
     kg:flow_on wd:Q11081619 ;
     kg:flow_towards wd:Q23397,
         wd:Q9430 ;
-    kg:inside wd:Q15324 ;
-    kg:run wd:Q12142910,
-        wd:Q1513116 .
+    kg:run wd:Q1513116 .
 
 wd:Q11081619 rdfs:label ""land""@en .
 
@@ -2544,9 +2498,7 @@ wd:Q2897058 rdfs:label ""bank""@en .
 wd:Q355304 rdfs:label ""watercourse""@en .
 
 wd:Q47521 rdfs:label ""stream""@en ;
-    kg:be wd:Q15324,
-        wd:Q1704572,
-        wd:Q355304 ;
+    kg:be wd:Q355304 ;
     kg:be_of wd:Q752112 ;
     kg:flow_of wd:Q1210950 ;
     kg:flow_within wd:Q2897058 .
@@ -2578,9 +2530,7 @@ wd:Q4022 rdfs:label ""river""@en ;
     kg:flow_on wd:Q11081619 ;
     kg:flow_towards wd:Q23397,
         wd:Q9430 ;
-    kg:inside wd:Q15324 ;
-    kg:run wd:Q12142910,
-        wd:Q1513116 .
+    kg:run wd:Q1513116 .
 
 wd:Q11081619 rdfs:label ""land""@en .
 
@@ -2597,9 +2547,7 @@ wd:Q2897058 rdfs:label ""bank""@en .
 wd:Q355304 rdfs:label ""watercourse""@en .
 
 wd:Q47521 rdfs:label ""stream""@en ;
-    kg:be wd:Q15324,
-        wd:Q1704572,
-        wd:Q355304 ;
+    kg:be wd:Q355304 ;
     kg:be_of wd:Q752112 ;
     kg:flow_of wd:Q1210950 ;
     kg:flow_within wd:Q2897058 .
@@ -2625,7 +2573,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en"", ""<http://www.wikidata.org/entity/Q15324>"", ""<http://www.wikidata.org/entity/Q1704572>""]"
+ORDER BY ?answer",entities,"[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en""]"
 River_Stream_02_02,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2640,9 +2588,7 @@ wd:Q4022 rdfs:label ""river""@en ;
     kg:flow_on wd:Q11081619 ;
     kg:flow_towards wd:Q23397,
         wd:Q9430 ;
-    kg:inside wd:Q15324 ;
-    kg:run wd:Q12142910,
-        wd:Q1513116 .
+    kg:run wd:Q1513116 .
 
 wd:Q11081619 rdfs:label ""land""@en .
 
@@ -2659,9 +2605,7 @@ wd:Q2897058 rdfs:label ""bank""@en .
 wd:Q355304 rdfs:label ""watercourse""@en .
 
 wd:Q47521 rdfs:label ""stream""@en ;
-    kg:be wd:Q15324,
-        wd:Q1704572,
-        wd:Q355304 ;
+    kg:be wd:Q355304 ;
     kg:be_of wd:Q752112 ;
     kg:flow_of wd:Q1210950 ;
     kg:flow_within wd:Q2897058 .
@@ -2696,9 +2640,7 @@ wd:Q4022 rdfs:label ""river""@en ;
     kg:flow_on wd:Q11081619 ;
     kg:flow_towards wd:Q23397,
         wd:Q9430 ;
-    kg:inside wd:Q15324 ;
-    kg:run wd:Q12142910,
-        wd:Q1513116 .
+    kg:run wd:Q1513116 .
 
 wd:Q11081619 rdfs:label ""land""@en .
 
@@ -2715,9 +2657,7 @@ wd:Q2897058 rdfs:label ""bank""@en .
 wd:Q355304 rdfs:label ""watercourse""@en .
 
 wd:Q47521 rdfs:label ""stream""@en ;
-    kg:be wd:Q15324,
-        wd:Q1704572,
-        wd:Q355304 ;
+    kg:be wd:Q355304 ;
     kg:be_of wd:Q752112 ;
     kg:flow_of wd:Q1210950 ;
     kg:flow_within wd:Q2897058 .
@@ -2758,8 +2698,7 @@ wd:Q1747689 rdfs:label ""Ancient Rome""@en .
 wd:Q178885 rdfs:label ""deity""@en .
 
 wd:Q193 rdfs:label ""Saturn""@en ;
-    kg:be wd:Q202785,
-        wd:Q7533215 ;
+    kg:be wd:Q7533215 ;
     kg:be_in wd:Q544 .
 
 wd:Q2 rdfs:label ""Earth""@en .
@@ -2801,7 +2740,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
+ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
 Saturn_01_02,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2825,8 +2764,7 @@ wd:Q1747689 rdfs:label ""Ancient Rome""@en .
 wd:Q178885 rdfs:label ""deity""@en .
 
 wd:Q193 rdfs:label ""Saturn""@en ;
-    kg:be wd:Q202785,
-        wd:Q7533215 ;
+    kg:be wd:Q7533215 ;
     kg:be_in wd:Q544 .
 
 wd:Q2 rdfs:label ""Earth""@en .
@@ -2886,8 +2824,7 @@ wd:Q1747689 rdfs:label ""Ancient Rome""@en .
 wd:Q178885 rdfs:label ""deity""@en .
 
 wd:Q193 rdfs:label ""Saturn""@en ;
-    kg:be wd:Q202785,
-        wd:Q7533215 ;
+    kg:be wd:Q7533215 ;
     kg:be_in wd:Q544 .
 
 wd:Q2 rdfs:label ""Earth""@en .
@@ -2944,8 +2881,7 @@ wd:Q1747689 rdfs:label ""Ancient Rome""@en .
 wd:Q178885 rdfs:label ""deity""@en .
 
 wd:Q193 rdfs:label ""Saturn""@en ;
-    kg:be wd:Q202785,
-        wd:Q7533215 ;
+    kg:be wd:Q7533215 ;
     kg:be_in wd:Q544 .
 
 wd:Q2 rdfs:label ""Earth""@en .
@@ -2987,7 +2923,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q202785>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
+ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
 Saturn_02_02,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3011,8 +2947,7 @@ wd:Q1747689 rdfs:label ""Ancient Rome""@en .
 wd:Q178885 rdfs:label ""deity""@en .
 
 wd:Q193 rdfs:label ""Saturn""@en ;
-    kg:be wd:Q202785,
-        wd:Q7533215 ;
+    kg:be wd:Q7533215 ;
     kg:be_in wd:Q544 .
 
 wd:Q2 rdfs:label ""Earth""@en .
@@ -3072,8 +3007,7 @@ wd:Q1747689 rdfs:label ""Ancient Rome""@en .
 wd:Q178885 rdfs:label ""deity""@en .
 
 wd:Q193 rdfs:label ""Saturn""@en ;
-    kg:be wd:Q202785,
-        wd:Q7533215 ;
+    kg:be wd:Q7533215 ;
     kg:be_in wd:Q544 .
 
 wd:Q2 rdfs:label ""Earth""@en .
@@ -3116,10 +3050,7 @@ wd:Q17023689 rdfs:label ""Global Online""@en .
 wd:Q177220 rdfs:label ""singer""@en .
 
 wd:Q218091 rdfs:label ""Seal""@en ;
-    kg:be wd:Q134556,
-        wd:Q2596417,
-        wd:Q40292,
-        wd:Q753110 ;
+    kg:be wd:Q753110 ;
     kg:be_of wd:Q618779 .
 
 wd:Q223313 rdfs:label ""BRIT Awards""@en .
@@ -3135,7 +3066,6 @@ wd:Q7432 rdfs:label ""species""@en .
 wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
     kg:be wd:Q8513 ;
     kg:be_about wd:Q1230015 ;
-    kg:provide wd:Q152 ;
     kg:provide_on wd:Q8269924 .
 
 wd:Q1230015 rdfs:label ""marine life""@en .
@@ -3165,7 +3095,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""award\""@en"", ""\""songwriter\""@en"", ""<http://www.wikidata.org/entity/Q134556>"", ""<http://www.wikidata.org/entity/Q2596417>"", ""<http://www.wikidata.org/entity/Q40292>""]"
+ORDER BY ?answer",entities,"[""\""award\""@en"", ""\""songwriter\""@en""]"
 Seal_01_02,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3175,10 +3105,7 @@ wd:Q17023689 rdfs:label ""Global Online""@en .
 wd:Q177220 rdfs:label ""singer""@en .
 
 wd:Q218091 rdfs:label ""Seal""@en ;
-    kg:be wd:Q134556,
-        wd:Q2596417,
-        wd:Q40292,
-        wd:Q753110 ;
+    kg:be wd:Q753110 ;
     kg:be_of wd:Q618779 .
 
 wd:Q223313 rdfs:label ""BRIT Awards""@en .
@@ -3194,7 +3121,6 @@ wd:Q7432 rdfs:label ""species""@en .
 wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
     kg:be wd:Q8513 ;
     kg:be_about wd:Q1230015 ;
-    kg:provide wd:Q152 ;
     kg:provide_on wd:Q8269924 .
 
 wd:Q1230015 rdfs:label ""marine life""@en .
@@ -3228,10 +3154,7 @@ wd:Q17023689 rdfs:label ""Global Online""@en .
 wd:Q177220 rdfs:label ""singer""@en .
 
 wd:Q218091 rdfs:label ""Seal""@en ;
-    kg:be wd:Q134556,
-        wd:Q2596417,
-        wd:Q40292,
-        wd:Q753110 ;
+    kg:be wd:Q753110 ;
     kg:be_of wd:Q618779 .
 
 wd:Q223313 rdfs:label ""BRIT Awards""@en .
@@ -3247,7 +3170,6 @@ wd:Q7432 rdfs:label ""species""@en .
 wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
     kg:be wd:Q8513 ;
     kg:be_about wd:Q1230015 ;
-    kg:provide wd:Q152 ;
     kg:provide_on wd:Q8269924 .
 
 wd:Q1230015 rdfs:label ""marine life""@en .
@@ -3278,10 +3200,7 @@ wd:Q17023689 rdfs:label ""Global Online""@en .
 wd:Q177220 rdfs:label ""singer""@en .
 
 wd:Q218091 rdfs:label ""Seal""@en ;
-    kg:be wd:Q134556,
-        wd:Q2596417,
-        wd:Q40292,
-        wd:Q753110 ;
+    kg:be wd:Q753110 ;
     kg:be_of wd:Q618779 .
 
 wd:Q223313 rdfs:label ""BRIT Awards""@en .
@@ -3297,7 +3216,6 @@ wd:Q7432 rdfs:label ""species""@en .
 wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
     kg:be wd:Q8513 ;
     kg:be_about wd:Q1230015 ;
-    kg:provide wd:Q152 ;
     kg:provide_on wd:Q8269924 .
 
 wd:Q1230015 rdfs:label ""marine life""@en .
@@ -3327,7 +3245,7 @@ SELECT DISTINCT ?answer WHERE {
   FILTER(BOUND(?neighborLabel) || isIRI(?neighbor))
   BIND(COALESCE(?neighborLabel, ?neighbor) AS ?answer)
 }
-ORDER BY ?answer",entities,"[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en"", ""<http://www.wikidata.org/entity/Q152>""]"
+ORDER BY ?answer",entities,"[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en""]"
 Seal_02_02,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3337,10 +3255,7 @@ wd:Q17023689 rdfs:label ""Global Online""@en .
 wd:Q177220 rdfs:label ""singer""@en .
 
 wd:Q218091 rdfs:label ""Seal""@en ;
-    kg:be wd:Q134556,
-        wd:Q2596417,
-        wd:Q40292,
-        wd:Q753110 ;
+    kg:be wd:Q753110 ;
     kg:be_of wd:Q618779 .
 
 wd:Q223313 rdfs:label ""BRIT Awards""@en .
@@ -3356,7 +3271,6 @@ wd:Q7432 rdfs:label ""species""@en .
 wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
     kg:be wd:Q8513 ;
     kg:be_about wd:Q1230015 ;
-    kg:provide wd:Q152 ;
     kg:provide_on wd:Q8269924 .
 
 wd:Q1230015 rdfs:label ""marine life""@en .
@@ -3380,7 +3294,7 @@ SELECT DISTINCT ?answer WHERE {
   })
   BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?answer)
 }
-ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_about\"""", ""\""label\"""", ""\""provide\"""", ""\""provide_on\""""]"
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_about\"""", ""\""label\"""", ""\""provide_on\""""]"
 Seal_02_03,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3390,10 +3304,7 @@ wd:Q17023689 rdfs:label ""Global Online""@en .
 wd:Q177220 rdfs:label ""singer""@en .
 
 wd:Q218091 rdfs:label ""Seal""@en ;
-    kg:be wd:Q134556,
-        wd:Q2596417,
-        wd:Q40292,
-        wd:Q753110 ;
+    kg:be wd:Q753110 ;
     kg:be_of wd:Q618779 .
 
 wd:Q223313 rdfs:label ""BRIT Awards""@en .
@@ -3409,7 +3320,6 @@ wd:Q7432 rdfs:label ""species""@en .
 wd:Q7439813 rdfs:label ""SeaLifeBase""@en ;
     kg:be wd:Q8513 ;
     kg:be_about wd:Q1230015 ;
-    kg:provide wd:Q152 ;
     kg:provide_on wd:Q8269924 .
 
 wd:Q1230015 rdfs:label ""marine life""@en .

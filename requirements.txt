@@ -2,3 +2,6 @@ ipykernel
 jupyter
 python-dotenv
 requests
+rdflib
+matplotlib
+numpy
