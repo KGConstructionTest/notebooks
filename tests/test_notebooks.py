@@ -317,7 +317,9 @@ class EvaluationTests(unittest.TestCase):
                 self.assertNotIn("interlinking", json.dumps(row))
                 self.assertNotIn("licensing", json.dumps(row))
             for key in ("qwen/kg_a", "llama/kg_b"):
-                self.assertEqual(float(metrics[key]["coverage"]), .5)
+                self.assertEqual(int(metrics[key]["planned_queries"]), 12)
+                self.assertEqual(int(metrics[key]["evaluated_queries"]), 6)
+                self.assertEqual(int(metrics[key]["skipped_queries"]), 6)
                 self.assertEqual(float(metrics[key]["macro_f1"]), .5)
                 self.assertEqual(int(metrics[key]["id_evaluated_queries"]), 2)
             self.assertAlmostEqual(float(metrics["qwen/kg_b"]["macro_f1"]), 2 / 3)
@@ -413,15 +415,22 @@ class QwenEvaluationTests(unittest.TestCase):
                 for name, namespace in (("main", self.main), ("qwen", self.ns)):
                     metrics, query = root / f"{name}_evaluate.csv", root / f"{name}_query.csv"
                     questions = namespace["load_reference_questions"](gold, "same-gold")
-                    namespace["evaluate_pipeline"]("qwen/kg_a", source, metrics, questions,
-                                                   "http://heartbeat.invalid", 1, query_output_path=query)
+                    _, details = namespace["evaluate_pipeline"]("qwen/kg_a", source, metrics, questions,
+                                                                "http://heartbeat.invalid", 1, query_output_path=query)
+                    analysis = namespace["prepare_results_analysis"](
+                        {"kg_a": details}, {"kg_a": csv_rows(metrics)[0]}, questions)
+                    self.assertEqual(analysis["full"][0]["rows"], 12)
+                    self.assertEqual(analysis["full"][0]["executed"], 6)
                     exported = [{key: value for key, value in row.items() if key != "query_duration_seconds"}
                                 for row in csv_rows(query)]
                     scores = {key: value for key, value in csv_rows(metrics)[0].items() if "query_duration_" not in key}
                     results.append((exported, scores))
                 self.assertEqual(post.call_count, 2)
             self.assertEqual(results[0], results[1])
-            self.assertEqual(float(results[1][1]["coverage"]), .5)
+            self.assertEqual(int(results[1][1]["planned_queries"]), 12)
+            self.assertEqual(int(results[1][1]["evaluated_queries"]), 6)
+            self.assertEqual(int(results[1][1]["skipped_queries"]), 6)
+            self.assertAlmostEqual(float(results[1][1]["macro_f1"]), 5 / 12)
             for path, before in protected.items():
                 self.assertEqual(path.read_bytes(), before)
             for namespace in (self.main, self.ns):
@@ -432,7 +441,7 @@ class QwenEvaluationTests(unittest.TestCase):
                     graph = namespace["Graph"]().parse(data=turtle, format="turtle")
                     self.assertEqual(json.loads(namespace["execute_query"](graph, question)["actual_answer"]), expected)
 
-    def test_vote_criteria_use_twelve_query_type_metrics_and_five_dimensions_only(self):
+    def test_vote_criteria_use_one_macro_f1_per_type_plus_dimensions_and_time(self):
         methods = tuple(self.ns["PIPELINES"])
         fields = ("accuracy", "precision", "recall", "macro_f1")
         expected, by_type, intrinsic = {}, [], []
@@ -442,7 +451,8 @@ class QwenEvaluationTests(unittest.TestCase):
                 for metric_number, field in enumerate(fields):
                     value = (kind_number * 12 + metric_number * 3 + method_number) / 40
                     row[field] = value
-                    expected.setdefault((kind, field), {})[method] = value
+                    if field == "macro_f1":
+                        expected.setdefault((kind, field), {})[method] = value
                 by_type.append(row)
         for method_number, method in enumerate(methods):
             row = {"kg": method, "kgheartbeat_normalized_score": 99. - method_number}
@@ -452,16 +462,44 @@ class QwenEvaluationTests(unittest.TestCase):
                 row[field] = value
                 expected.setdefault(("intrinsic", field), {})[method] = value
             intrinsic.append(row)
+        durations = {"kg_a": 300., "kg_b": 301., "kg_c": 1200.}
+        expected["runtime", "creation_mean"] = durations
         analysis = {"names": list(methods), "by_type": by_type, "intrinsic": intrinsic,
-                    "full": [{"kg": method, **{field: 999. for field in fields}} for method in methods]}
+                    "full": [{"kg": method, "rows": 12,
+                              **{field: 999. for field in fields}} for method in methods],
+                    "runtime": [{"kg": method, "creation_mean": durations[method]} for method in methods]}
         criteria = self.ns["build_vote_criteria"](analysis)
-        self.assertEqual(len(criteria), 17)
+        self.assertEqual(len(criteria), 9)
         self.assertEqual(Counter(row["category"] for row in criteria),
-                         {"entity": 4, "predicate": 4, "id": 4, "intrinsic": 5})
+                         {"entity": 1, "predicate": 1, "id": 1, "intrinsic": 5, "runtime": 1})
         self.assertEqual({(row["category"], row["metric"]) for row in criteria}, set(expected))
+        query_criteria = [row for row in criteria if row["category"] in ("entity", "predicate", "id")]
+        self.assertEqual({row["metric"] for row in query_criteria}, {"macro_f1"})
         for row in criteria:
             self.assertEqual(row["values"], expected[row["category"], row["metric"]])
             self.assertTrue(row["label"])
+            runtime = row["category"] == "runtime"
+            self.assertEqual(row["direction"], "min" if runtime else "max")
+            self.assertEqual(row["unit"], "seconds" if runtime else "score")
+
+    def test_lower_mean_creation_time_wins_and_equal_intrinsic_scores_tie(self):
+        timing = {"category": "runtime", "metric": "creation_mean", "label": "Mean creation",
+                  "values": {"kg_a": 300., "kg_b": 301., "kg_c": 1200.},
+                  "direction": "min", "unit": "seconds"}
+        intrinsic = {"category": "intrinsic", "metric": "kgheartbeat_dimension_accuracy", "label": "Structural accuracy",
+                     "values": {"kg_a": 1., "kg_b": 1., "kg_c": 1.},
+                     "direction": "max", "unit": "score"}
+        result = self.ns["majority_vote"]([timing, intrinsic])
+        self.assertEqual(result["votes"], {"kg_a": 1, "kg_b": 0, "kg_c": 0})
+        self.assertEqual((result["valid_votes"], len(result["ties"]), len(result["unavailable"])), (1, 1, 0))
+        self.assertEqual(result["leader"], "kg_a")
+        self.assertTrue(result["has_majority"])
+        self.assertEqual(result["ties"][0]["category"], "intrinsic")
+        unrounded = {**timing, "values": {"kg_a": 300.000001, "kg_b": 300., "kg_c": 1200.}}
+        self.assertEqual(self.ns["criterion_vote"](unrounded)["winner"], "kg_b")
+        for values in (timing["values"], {"kg_a": None, "kg_b": None, "kg_c": None}):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                self.ns["criterion_vote"]({**timing, "direction": "unknown", "values": values})
 
     def test_majority_vote_distinguishes_plurality_ties_and_unavailable_metrics(self):
         def criterion(values):

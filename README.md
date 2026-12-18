@@ -18,6 +18,12 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
+Create `.venv` only on the first run; on later runs, activate it and start Jupyter.
+Keep the same Python minor version when reusing an environment. Running `venv`
+over an existing `.venv` preserves installed packages, including compiled extensions
+that may fail to import with a different Python version. When changing Python
+versions, create a fresh environment and reinstall `requirements.txt`.
+
 Generation needs the construction APIs on ports **5000**, **5100** and **5050**.
 Set `OLLAMA_MODEL` to match their model. Evaluation uses both model folders and
 needs KGHeartBeat on port **5005**; it can run directly on the saved RDFs.
